@@ -1438,7 +1438,7 @@ test.describe("main", () => {
         })),
       );
       const families = new Set(fonts.map(({ family }) => family));
-      const faces = fonts.filter(({ family }) => family === "Unimed Slab");
+      const faces = fonts.filter(({ family }) => family === "Unimed Sans");
 
       expect(families).not.toContain("Material Design Icons");
       expect(faces).not.toHaveLength(0);
@@ -1856,7 +1856,7 @@ function getLogoDemo(page: Page) {
 
 /**
  * Asserts the text of an element that clips its overflow fits inside the element's box. The text's
- * box, measured with a `Range`, spans the font's ascent and descent, which in Unimed Slab cover its
+ * box, measured with a `Range`, spans the font's ascent and descent, which in Unimed Sans cover its
  * descenders (g, p, ç) and accented capitals, so it only fits when the line height is tall enough.
  */
 async function expectTextNotClipped(element: Locator) {
