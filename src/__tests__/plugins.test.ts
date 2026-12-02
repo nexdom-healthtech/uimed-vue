@@ -28,7 +28,7 @@ const styles = `${vuetify}/lib/styles/main.css`;
 // Small stylesheets that use the body font, compiled from `.sass` and `.scss` sources
 const badge = `${vuetify}/lib/components/VBadge/VBadge.css`;
 const kbd = `${vuetify}/lib/components/VKbd/VKbd.css`;
-const font = 'font-family: var(--v-font-body, "Unimed Slab", sans-serif);';
+const font = 'font-family: var(--v-font-body, "Unimed Sans", sans-serif);';
 
 describe("plugins", () => {
   describe("vitePluginUimed", () => {

@@ -17,7 +17,7 @@ const uncompiledStylesheetQuery = /[?&](?:raw|url)\b/;
 
 /**
  * Vite plugin that compiles the components' styles with the library's font and Sass settings.
- * Required: without it, the components lose the Unimed Slab font. Needs `sass-embedded`, a peer
+ * Required: without it, the components lose the Unimed Sans font. Needs `sass-embedded`, a peer
  * dependency.
  *
  * @example

@@ -30,7 +30,7 @@ Its peer dependencies (`@mdi/js`, `@nexdom/shared`, `resize-observer-polyfill`, 
 
 ## Setup
 
-Add the Vite plugin, which compiles the components' styles with the library's font and settings. It's required: without it, the components lose the Unimed Slab font and the library's styles.
+Add the Vite plugin, which compiles the components' styles with the library's font and settings. It's required: without it, the components lose the Unimed Sans font and the library's styles.
 
 ```ts
 // vite.config.ts

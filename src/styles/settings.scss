@@ -4,8 +4,8 @@ $layout-elevation: 2;
 @use "vuetify/settings" with (
   $app-bar-elevation: $layout-elevation,
   $footer-elevation: $layout-elevation,
-  $body-font-family: var(--v-font-body, "Unimed Slab", sans-serif),
-  // Unimed Slab's ascent and descent take 1.26em, more than the subtitles' default 1rem line
+  $body-font-family: var(--v-font-body, "Unimed Sans", sans-serif),
+  // Unimed Sans's ascent and descent take 1.295em, more than the subtitles' default 1rem line
   // height, which clipped its descenders and accented capitals
   $list-item-subtitle-line-height: normal,
   // Vuetify's 0.38 draws the fields' underline and outline with a contrast of 2.3:1 on white and
