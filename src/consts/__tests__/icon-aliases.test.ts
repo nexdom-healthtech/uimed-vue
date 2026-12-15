@@ -3,6 +3,7 @@
 // from `icons` draws nothing: its path is the name of an icon font class instead
 
 import AppBar from "@/components/app-bar/app-bar.vue";
+import Chips from "@/components/chips/chips.vue";
 import DataSet from "@/components/data-sets/data-set/data-set.vue";
 import Details from "@/components/details/details.vue";
 import DetailsItem from "@/components/details/details-item.vue";
@@ -45,6 +46,12 @@ describe("icon aliases", () => {
     await wrapper.find("[data-testid='app-bar-user']").trigger("click");
 
     await expectDrawnAliases(["expand"]);
+  });
+
+  it("should draw the remove buttons of the closable chips", async () => {
+    mountAttached(Chips, { items: [{ text: "Ativos" }], closable: true });
+
+    await expectDrawnAliases(["close"]);
   });
 
   it("should draw the close button and the icon of each color of the toasts", async () => {

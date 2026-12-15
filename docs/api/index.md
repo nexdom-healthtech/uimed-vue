@@ -31,6 +31,7 @@ const apis = [
             { text: "AutocompleteField", link: "./components/autocomplete-field" },
             { text: "Button", link: "./components/button" },
             { text: "Checkbox", link: "./components/checkbox" },
+            { text: "Chips", link: "./components/chips" },
             { text: "Content Area", link: "./components/sections/section" },
             { text: "Data Set", link: "./components/data-sets/data-set" },
             { text: "DateTimeField", link: "./components/date-time-field" },

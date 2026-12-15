@@ -146,6 +146,7 @@ export default defineConfig({
             {
               text: "Dados",
               items: [
+                { text: "Chips", link: "/guide/components/chips" },
                 { text: "Listagem", link: "/guide/components/data-set" },
                 { text: "Tabela", link: "/guide/components/table" },
               ],
@@ -185,6 +186,7 @@ export default defineConfig({
             { text: "UAutocompleteField", link: "/api/components/autocomplete-field" },
             { text: "UButton", link: "/api/components/button" },
             { text: "UCheckbox", link: "/api/components/checkbox" },
+            { text: "UChips", link: "/api/components/chips" },
             { text: "UDateTimeField", link: "/api/components/date-time-field" },
             {
               text: "Content Area",
