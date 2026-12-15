@@ -1,6 +1,6 @@
 - tablist:
-    - tab "Dados pessoais" [selected]
-    - tab "Endereço"
-    - tab "Contato"
-- tabpanel: Nome, data de nascimento e documentos
-- text: "Aba selecionada: dados"
+    - tab "Itens" [selected]
+    - tab "Pagamento"
+    - tab "Entrega"
+- tabpanel: /3 itens, R\$ \d+,\d+ no total/
+- text: "Aba selecionada: itens"

@@ -1,4 +1,5 @@
 import type { ButtonProps } from "@/components/button/types.ts";
+import type { TabsProps } from "@/components/tabs/types.ts";
 
 export type DialogSize = "small" | "medium" | "large";
 
@@ -29,6 +30,25 @@ export type DialogProps = {
    * @default "medium"
    */
   size?: DialogSize;
+
+  /**
+   * Tabs displayed between the title and the content, with the same props as `UTabs`. They stay in
+   * place while the content scrolls, or beside it when `vertical`. Bind the selected tab with
+   * `v-model:tab`, and place a `UTabsContent` with the same `v-model` in the default slot.
+   *
+   * @example
+   * ```vue
+   * <template>
+   *   <u-dialog v-model="open" v-model:tab="tab" title="Pedido" :tabs="{ items: [{ title: 'Itens', value: 'itens' }, { title: 'Entrega', value: 'entrega' }] }">
+   *     <u-tabs-content v-model="tab">
+   *       <u-tabs-item value="itens">Itens</u-tabs-item>
+   *       <u-tabs-item value="entrega">Entrega</u-tabs-item>
+   *     </u-tabs-content>
+   *   </u-dialog>
+   * </template>
+   * ```
+   */
+  tabs?: Omit<TabsProps, "dataTestid">;
 
   /**
    * Component id to use on automated tests.

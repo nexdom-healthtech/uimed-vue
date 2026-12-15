@@ -32,9 +32,28 @@
           />
         </v-card-title>
       </v-card-item>
-      <v-card-text>
-        <div :id="contentId"><slot /></div>
-      </v-card-text>
+      <!-- Vertical tabs sit beside the content, in a row that scrolls in place of the content, as it
+      can't limit the content's height. The tabs stay at its top while it scrolls, so their wrapper
+      keeps its own height instead of stretching to the content's -->
+      <div v-if="props.tabs?.vertical" class="d-flex overflow-y-auto">
+        <div class="position-sticky top-0 align-self-start">
+          <Tabs v-bind="props.tabs" v-model="tab" />
+        </div>
+        <v-card-text>
+          <div :id="contentId"><slot /></div>
+        </v-card-text>
+      </div>
+      <template v-else>
+        <!-- Horizontal tabs stay between the title and the content, in place while the content
+        scrolls. Their wrapper keeps them at their height, which the card would shrink otherwise to
+        make room for a long content -->
+        <div v-if="props.tabs" class="flex-0-0">
+          <Tabs v-bind="props.tabs" v-model="tab" />
+        </div>
+        <v-card-text>
+          <div :id="contentId"><slot /></div>
+        </v-card-text>
+      </template>
       <template v-if="props.actions?.length" #actions>
         <Button
           v-for="({ label, onClick, ...action }, index) in props.actions"
@@ -74,6 +93,8 @@ export default {
 import Button from "@/components/button/button.vue";
 import { dialogHostKey } from "@/components/dialogs/dialog/dialog-host-key.ts";
 import type { DialogProps, DialogSize } from "@/components/dialogs/dialog/types.ts";
+import Tabs from "@/components/tabs/tabs.vue";
+import type { TabsValue } from "@/components/tabs/types.ts";
 import { useDialogFocus } from "@/composables/dialogs/use-dialog-focus.ts";
 import { useDialogLoading } from "@/composables/dialogs/use-dialog-loading.ts";
 import { icons } from "@/consts/icons.ts";
@@ -95,6 +116,11 @@ const props = defineProps<DialogProps>();
  * ends.
  */
 const model = defineModel<boolean>({ default: false });
+/**
+ * `value` of the selected tab of `tabs` (or its position, starting at 0, when it has none). Must be
+ * the same as the `UTabsContent`'s in the default slot. When empty, the first tab is selected.
+ */
+const tab = defineModel<TabsValue>("tab");
 
 const maxWidths: Record<DialogSize, number> = { small: 400, medium: 560, large: 800 };
 

@@ -13,14 +13,12 @@ test.describe("tabs", () => {
       const tabs = page.getByTestId("demo-tabs-basic");
       const content = page.getByTestId("demo-tabs-basic-content");
 
-      await expect(tabs.getByRole("tab", { name: "Dados pessoais" })).toHaveAttribute(
+      await expect(tabs.getByRole("tab", { name: "Itens" })).toHaveAttribute(
         "aria-selected",
         "true",
       );
-      await expect(content.getByRole("tabpanel")).toHaveText(
-        "Nome, data de nascimento e documentos",
-      );
-      await expect(page.getByTestId("demo-tabs-basic-value")).toHaveText("Aba selecionada: dados");
+      await expect(content.getByRole("tabpanel")).toHaveText("3 itens, R$ 450,00 no total");
+      await expect(page.getByTestId("demo-tabs-basic-value")).toHaveText("Aba selecionada: itens");
     });
 
     test("shows the content of a tab when it's clicked, hiding the previous one", async ({
@@ -29,20 +27,20 @@ test.describe("tabs", () => {
       const tabs = page.getByTestId("demo-tabs-basic");
       const content = page.getByTestId("demo-tabs-basic-content");
 
-      await tabs.getByRole("tab", { name: "Endereço" }).click();
+      await tabs.getByRole("tab", { name: "Pagamento" }).click();
 
-      await expect(tabs.getByRole("tab", { name: "Endereço" })).toHaveAttribute(
+      await expect(tabs.getByRole("tab", { name: "Pagamento" })).toHaveAttribute(
         "aria-selected",
         "true",
       );
-      await expect(tabs.getByRole("tab", { name: "Dados pessoais" })).toHaveAttribute(
+      await expect(tabs.getByRole("tab", { name: "Itens" })).toHaveAttribute(
         "aria-selected",
         "false",
       );
-      await expect(content.getByText("Rua, número, bairro e CEP")).toBeVisible();
-      await expect(content.getByText("Nome, data de nascimento e documentos")).toBeHidden();
+      await expect(content.getByText("Cartão de crédito, em 3 parcelas")).toBeVisible();
+      await expect(content.getByText("3 itens, R$ 450,00 no total")).toBeHidden();
       await expect(page.getByTestId("demo-tabs-basic-value")).toHaveText(
-        "Aba selecionada: endereco",
+        "Aba selecionada: pagamento",
       );
     });
 
@@ -50,36 +48,36 @@ test.describe("tabs", () => {
       page,
     }) => {
       const tabs = page.getByTestId("demo-tabs-basic");
-      const data = tabs.getByRole("tab", { name: "Dados pessoais" });
-      const address = tabs.getByRole("tab", { name: "Endereço" });
-      const contact = tabs.getByRole("tab", { name: "Contato" });
+      const items = tabs.getByRole("tab", { name: "Itens" });
+      const payment = tabs.getByRole("tab", { name: "Pagamento" });
+      const delivery = tabs.getByRole("tab", { name: "Entrega" });
       const content = page.getByTestId("demo-tabs-basic-content");
 
-      await data.focus();
+      await items.focus();
       await page.keyboard.press("ArrowRight");
-      await expect(address).toBeFocused();
+      await expect(payment).toBeFocused();
       // Moving the focus doesn't select the tab
-      await expect(data).toHaveAttribute("aria-selected", "true");
-      await expect(address).toHaveAttribute("aria-selected", "false");
+      await expect(items).toHaveAttribute("aria-selected", "true");
+      await expect(payment).toHaveAttribute("aria-selected", "false");
 
       await page.keyboard.press("End");
-      await expect(contact).toBeFocused();
+      await expect(delivery).toBeFocused();
       await page.keyboard.press("Home");
-      await expect(data).toBeFocused();
+      await expect(items).toBeFocused();
       // From the first tab, the left arrow goes around to the last one
       await page.keyboard.press("ArrowLeft");
-      await expect(contact).toBeFocused();
+      await expect(delivery).toBeFocused();
 
       await page.keyboard.press("Enter");
-      await expect(contact).toHaveAttribute("aria-selected", "true");
-      await expect(content.getByText("Telefone e e-mail")).toBeVisible();
+      await expect(delivery).toHaveAttribute("aria-selected", "true");
+      await expect(content.getByText("Previsão de entrega em 5 dias úteis")).toBeVisible();
 
       await page.keyboard.press("ArrowLeft");
-      await expect(address).toBeFocused();
+      await expect(payment).toBeFocused();
       await page.keyboard.press("Space");
-      await expect(address).toHaveAttribute("aria-selected", "true");
-      await expect(content.getByText("Rua, número, bairro e CEP")).toBeVisible();
-      await expect(content.getByText("Telefone e e-mail")).toBeHidden();
+      await expect(payment).toHaveAttribute("aria-selected", "true");
+      await expect(content.getByText("Cartão de crédito, em 3 parcelas")).toBeVisible();
+      await expect(content.getByText("Previsão de entrega em 5 dias úteis")).toBeHidden();
     });
 
     test("pairs the tabs without value with their contents by position", async ({ page }) => {
@@ -87,17 +85,17 @@ test.describe("tabs", () => {
       const content = page.getByTestId("demo-tabs-index-content");
       const value = page.getByTestId("demo-tabs-index-value");
 
-      await expect(tabs.getByRole("tab", { name: "Próximas" })).toHaveAttribute(
+      await expect(tabs.getByRole("tab", { name: "Abertos" })).toHaveAttribute(
         "aria-selected",
         "true",
       );
-      await expect(content.getByText("Consultas agendadas para os próximos dias")).toBeVisible();
+      await expect(content.getByText("Pedidos aguardando aprovação")).toBeVisible();
       await expect(value).toHaveText("Aba selecionada: 0");
 
-      await tabs.getByRole("tab", { name: "Realizadas" }).click();
+      await tabs.getByRole("tab", { name: "Concluídos" }).click();
 
-      await expect(content.getByText("Consultas já realizadas")).toBeVisible();
-      await expect(content.getByText("Consultas agendadas para os próximos dias")).toBeHidden();
+      await expect(content.getByText("Pedidos já entregues")).toBeVisible();
+      await expect(content.getByText("Pedidos aguardando aprovação")).toBeHidden();
       await expect(value).toHaveText("Aba selecionada: 1");
     });
 
@@ -123,7 +121,7 @@ test.describe("tabs", () => {
       await december.click();
       await expect(december).toHaveAttribute("aria-selected", "true");
       await expect(
-        page.getByTestId("demo-tabs-many-content").getByText("Consultas de Dezembro"),
+        page.getByTestId("demo-tabs-many-content").getByText("Pedidos de Dezembro"),
       ).toBeVisible();
     });
 
@@ -141,21 +139,85 @@ test.describe("tabs", () => {
       await page.getByTestId("btn-tabs-dialog").click();
 
       const dialog = page.getByRole("dialog");
-      const tabs = page.getByTestId("demo-tabs-dialog-tabs");
       const content = page.getByTestId("demo-tabs-dialog-content");
-      await expect(dialog).toHaveAccessibleName("Maria da Silva");
-      await expect(tabs.getByRole("tab", { name: "Dados pessoais" })).toBeFocused();
-      await expect(content.getByRole("tabpanel")).toHaveText("Nascida em 12/03/1983, 43 anos.");
+      await expect(dialog).toHaveAccessibleName("Pedido #1024");
+      await expect(dialog.getByRole("tab", { name: "Itens" })).toBeFocused();
+      await expect(content.getByRole("tabpanel")).toHaveText("3 itens, R$ 450,00 no total.");
 
       await page.keyboard.press("ArrowRight");
       await page.keyboard.press("Enter");
 
-      await expect(tabs.getByRole("tab", { name: "Endereço" })).toHaveAttribute(
+      await expect(dialog.getByRole("tab", { name: "Pagamento" })).toHaveAttribute(
         "aria-selected",
         "true",
       );
-      await expect(content.getByText("Rua das Flores, 120, Centro, 01010-000.")).toBeVisible();
-      await expect(content.getByText("Nascida em 12/03/1983, 43 anos.")).toBeHidden();
+      await expect(content.getByText("Cartão de crédito, em 3 parcelas.")).toBeVisible();
+      await expect(content.getByText("3 itens, R$ 450,00 no total.")).toBeHidden();
+    });
+
+    test("stacks the vertical tabs in a column, beside their content", async ({ page }) => {
+      const tabs = page.getByTestId("demo-tabs-vertical");
+      const content = page.getByTestId("demo-tabs-vertical-content");
+      const first = await tabs.getByRole("tab", { name: "Itens" }).boundingBox();
+      const second = await tabs.getByRole("tab", { name: "Pagamento" }).boundingBox();
+      const tabsBox = await tabs.boundingBox();
+      const contentBox = await content.boundingBox();
+
+      await expect(tabs).toHaveRole("tablist");
+      await expect(tabs).toHaveAttribute("aria-orientation", "vertical");
+      expect(second!.x).toBe(first!.x);
+      expect(second!.y).toBeGreaterThan(first!.y);
+      expect(contentBox!.x).toBeGreaterThanOrEqual(tabsBox!.x + tabsBox!.width);
+    });
+
+    test("selects the vertical tabs by click, and moves the focus with the arrows up and down", async ({
+      page,
+    }) => {
+      const tabs = page.getByTestId("demo-tabs-vertical");
+      const content = page.getByTestId("demo-tabs-vertical-content");
+      const items = tabs.getByRole("tab", { name: "Itens" });
+      const payment = tabs.getByRole("tab", { name: "Pagamento" });
+      const notes = tabs.getByRole("tab", { name: "Observações" });
+
+      await expect(items).toHaveAttribute("aria-selected", "true");
+      await expect(content.getByRole("tabpanel")).toHaveText("3 itens, R$ 450,00 no total");
+
+      await payment.click();
+      await expect(payment).toHaveAttribute("aria-selected", "true");
+      await expect(content.getByText("Cartão de crédito, em 3 parcelas")).toBeVisible();
+      await expect(content.getByText("3 itens, R$ 450,00 no total")).toBeHidden();
+
+      await page.keyboard.press("ArrowUp");
+      await expect(items).toBeFocused();
+      // From the first tab, the up arrow goes around to the last one
+      await page.keyboard.press("ArrowUp");
+      await expect(notes).toBeFocused();
+      await expect(payment).toHaveAttribute("aria-selected", "true");
+
+      await page.keyboard.press("Enter");
+      await expect(notes).toHaveAttribute("aria-selected", "true");
+      await expect(content.getByText("Nenhuma observação")).toBeVisible();
+    });
+
+    test("opens a dialog with vertical tabs focused on the selected tab, switching its contents", async ({
+      page,
+    }) => {
+      await openVerticalDialog(page);
+
+      const dialog = page.getByRole("dialog");
+      const content = page.getByTestId("demo-tabs-vertical-dialog-content");
+      await expect(dialog).toHaveAccessibleName("Pedido #1024");
+      await expect(content.getByRole("tabpanel")).toHaveText("3 itens, R$ 450,00 no total.");
+
+      await page.keyboard.press("ArrowDown");
+      await page.keyboard.press("Enter");
+
+      await expect(dialog.getByRole("tab", { name: "Pagamento" })).toHaveAttribute(
+        "aria-selected",
+        "true",
+      );
+      await expect(content.getByText("Cartão de crédito, em 3 parcelas.")).toBeVisible();
+      await expect(content.getByText("3 itens, R$ 450,00 no total.")).toBeHidden();
     });
 
     test("matches the accessible snapshot of the basic demo", async ({ page }) => {
@@ -169,9 +231,11 @@ test.describe("tabs", () => {
     });
 
     test("has no violations after selecting another tab", async ({ page }) => {
-      await page.getByTestId("demo-tabs-basic").getByRole("tab", { name: "Contato" }).click();
+      await page.getByTestId("demo-tabs-basic").getByRole("tab", { name: "Entrega" }).click();
       await expect(
-        page.getByTestId("demo-tabs-basic-content").getByText("Telefone e e-mail"),
+        page
+          .getByTestId("demo-tabs-basic-content")
+          .getByText("Previsão de entrega em 5 dias úteis"),
       ).toBeVisible();
       await waitForAnimations(page);
 
@@ -180,6 +244,12 @@ test.describe("tabs", () => {
 
     test("has no violations in the dialog", async ({ page }) => {
       await openDialog(page);
+
+      await expectNoA11yViolations(page);
+    });
+
+    test("has no violations in the dialog with vertical tabs", async ({ page }) => {
+      await openVerticalDialog(page);
 
       await expectNoA11yViolations(page);
     });
@@ -195,6 +265,12 @@ test.describe("tabs", () => {
 
       await expect(page).toHaveScreenshot();
     });
+
+    test("matches last screenshot of the dialog with vertical tabs", async ({ page }) => {
+      await openVerticalDialog(page);
+
+      await expect(page).toHaveScreenshot();
+    });
   });
 });
 
@@ -203,9 +279,18 @@ async function openDialog(page: Page) {
   // Centers the button so the page behind the dialog is the same on every run
   await opener.evaluate((element) => element.scrollIntoView({ block: "center" }));
   await opener.click();
-  await expect(
-    page.getByTestId("demo-tabs-dialog-tabs").getByRole("tab", { name: "Dados pessoais" }),
-  ).toBeFocused();
+  await expect(page.getByRole("dialog").getByRole("tab", { name: "Itens" })).toBeFocused();
+  await waitForAnimations(page);
+}
+
+async function openVerticalDialog(page: Page) {
+  const opener = page.getByTestId("btn-tabs-vertical-dialog");
+  // Centers the button so the page behind the dialog is the same on every run
+  await opener.evaluate((element) => element.scrollIntoView({ block: "center" }));
+  await opener.click();
+  // The dialog opens under the mouse, which would leave a tab hovered in the screenshot
+  await page.mouse.move(0, 0);
+  await expect(page.getByRole("dialog").getByRole("tab", { name: "Itens" })).toBeFocused();
   await waitForAnimations(page);
 }
 
