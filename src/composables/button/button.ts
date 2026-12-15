@@ -1,6 +1,5 @@
 import type { ButtonProps, ButtonVariant } from "@/components/button/types.ts";
-import useVuetifyColor from "@/composables/colors/use-vuetify-color.ts";
-import useVuetifyTextColor from "@/composables/colors/use-vuetify-text-color.ts";
+import useVuetifyVariantColor from "@/composables/colors/use-vuetify-variant-color.ts";
 import { computed, toValue, type ComputedRef, type MaybeRefOrGetter } from "vue";
 import type { ComponentProps } from "vue-component-type-helpers";
 import type { RouteLocationRaw } from "vue-router";
@@ -64,12 +63,9 @@ export function useButtonColor(
   color: MaybeRefOrGetter<ButtonProps["color"]>,
   variant: MaybeRefOrGetter<ButtonProps["variant"]>,
 ) {
-  const fillColor = useVuetifyColor(color);
-  const textColor = useVuetifyTextColor(color);
-
-  return computed(() => {
-    const unfilled = toValue(variant) === "secondary" || toValue(variant) === "ghost";
-    return unfilled ? textColor.value : fillColor.value;
+  return useVuetifyVariantColor(color, () => {
+    const variantValue = toValue(variant);
+    return variantValue !== "secondary" && variantValue !== "ghost";
   });
 }
 
