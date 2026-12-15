@@ -393,6 +393,8 @@ test.describe("dialog", () => {
       await page.keyboard.press("End");
       await page.keyboard.press("Enter");
       await expect(history).toHaveAttribute("aria-selected", "true");
+      // The content scrolls once it finishes switching, which moves the entries meanwhile
+      await waitForAnimations(page);
       const lastEntry = dialog.getByText("40. Pedido atualizado.");
       await expect(lastEntry).not.toBeInViewport();
 
@@ -437,6 +439,8 @@ test.describe("dialog", () => {
       await expect(history).toBeFocused();
       await page.keyboard.press("Enter");
       await expect(history).toHaveAttribute("aria-selected", "true");
+      // The content scrolls once it finishes switching, which moves the entries meanwhile
+      await waitForAnimations(page);
       const lastEntry = dialog.getByText("40. Pedido atualizado.");
       await expect(lastEntry).not.toBeInViewport();
 
