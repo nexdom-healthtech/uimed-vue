@@ -1,0 +1,13 @@
+- list:
+    - listitem:
+        - text: Ativos
+        - button "Remover Ativos"
+    - listitem:
+        - text: Cardiologia
+        - button "Remover Cardiologia"
+    - listitem:
+        - text: Unidade Centro
+        - button "Remover Unidade Centro"
+    - listitem:
+        - text: "2026"
+        - button "Remover 2026"
