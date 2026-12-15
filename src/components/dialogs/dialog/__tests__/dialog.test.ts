@@ -7,6 +7,8 @@ import type {
   DialogProps,
   DialogSize,
 } from "@/components/dialogs/dialog/types.ts";
+import Tabs from "@/components/tabs/tabs.vue";
+import type { TabsItem, TabsValue } from "@/components/tabs/types.ts";
 import { icons } from "@/consts/icons.ts";
 import { vueTestUtilsPluginUimed } from "@/unit-test.ts";
 import { flushPromises, mount, type VueWrapper } from "@vue/test-utils";
@@ -20,11 +22,17 @@ import {
   VCardTitle,
   VDialog,
   VIconBtn,
+  VTab,
 } from "vuetify/components";
 
 const title = "Editar paciente";
 const content = "Conteúdo da janela";
 const testId = "dialog-test-id";
+
+const tabItems: TabsItem[] = [
+  { title: "Itens", value: "items" },
+  { title: "Entrega", value: "delivery" },
+];
 
 const sizes: [DialogSize, number][] = [
   ["small", 400],
@@ -36,6 +44,8 @@ interface MountOptions {
   props?: DialogProps & {
     modelValue?: boolean;
     "onUpdate:modelValue"?: (modelValue: boolean) => void;
+    tab?: TabsValue;
+    "onUpdate:tab"?: (tab: TabsValue | undefined) => void;
   };
   slot?: () => VNode | VNode[] | string;
   host?: DialogHostContext;
@@ -271,6 +281,82 @@ describe("Dialog", () => {
 
       expect(findClose(wrapper).props("disabled")).toBe(false);
       expect(findClose(wrapper).attributes("aria-disabled")).toBe("false");
+    });
+  });
+
+  describe("tabs", () => {
+    it("should not render tabs without them", () => {
+      const wrapper = mountDialog({ props: { title } });
+
+      expect(wrapper.findComponent(Tabs).exists()).toBeFalsy();
+    });
+
+    it("should render horizontal tabs in the card, between the title and the content", () => {
+      const wrapper = mountDialog({ props: { title, tabs: { items: tabItems } } });
+
+      const card = wrapper.findComponent(VCard).element;
+      const tabsWrapper = findTabList()?.parentElement;
+      expect(wrapper.findComponent(Tabs).props()).toEqual({
+        items: tabItems,
+        vertical: false,
+        dataTestid: undefined,
+      });
+      expect(tabsWrapper?.parentElement).toBe(card);
+      // The card doesn't shrink the tabs to make room for a long content
+      expect([...tabsWrapper!.classList]).toEqual(["flex-0-0"]);
+      expect(wrapper.findComponent(VCardItem).element.nextElementSibling).toBe(tabsWrapper);
+      expect(tabsWrapper?.nextElementSibling).toBe(wrapper.findComponent(VCardText).element);
+      // The content stays a direct child of the card, which scrolls it on its own
+      expect(wrapper.findComponent(VCardText).element.parentElement).toBe(card);
+    });
+
+    it("should render vertical tabs beside the content, staying at the top of their scrolling row", () => {
+      const wrapper = mountDialog({ props: { title, tabs: { items: tabItems, vertical: true } } });
+
+      const tabs = wrapper.findComponent(Tabs);
+      const text = wrapper.findComponent(VCardText);
+      const tabsWrapper = findTabList()?.parentElement;
+      const row = tabsWrapper?.parentElement;
+      expect(tabs.props("vertical")).toBe(true);
+      expect(tabs.props("items")).toEqual(tabItems);
+      expect(wrapper.findComponent(VCardItem).element.nextElementSibling).toBe(row);
+      expect(row?.parentElement).toBe(wrapper.findComponent(VCard).element);
+      expect([...row!.classList]).toEqual(["d-flex", "overflow-y-auto"]);
+      expect([...row!.children]).toEqual([tabsWrapper, text.element]);
+      expect([...tabsWrapper!.classList]).toEqual(["position-sticky", "top-0", "align-self-start"]);
+      expect(findContent()?.textContent).toBe(content);
+    });
+
+    it("should select the tab of v-model:tab", async () => {
+      const wrapper = mountDialog({ props: { tabs: { items: tabItems }, tab: "delivery" } });
+      await nextTick();
+
+      expect(wrapper.findComponent(Tabs).props("modelValue")).toBe("delivery");
+      expect(findTabs(wrapper).map((tab) => tab.attributes("aria-selected"))).toEqual([
+        "false",
+        "true",
+      ]);
+    });
+
+    it("should update v-model:tab when a tab is selected", async () => {
+      const onUpdateTab = vi.fn();
+      const wrapper = mountDialog({
+        props: { tabs: { items: tabItems }, tab: "items", "onUpdate:tab": onUpdateTab },
+      });
+
+      await findTabs(wrapper)[1]!.trigger("click");
+
+      expect(onUpdateTab).toHaveBeenCalledWith("delivery");
+    });
+
+    it("should move the focus to the selected tab once it enters", async () => {
+      const wrapper = mountDialog({ props: { title, tabs: { items: tabItems }, tab: "items" } });
+      // The tab list is focusable itself until the selected tab is known
+      await vi.runAllTimersAsync();
+
+      enter(wrapper);
+
+      expect(document.activeElement).toBe(findTabs(wrapper)[0]?.element);
     });
   });
 
@@ -636,6 +722,15 @@ function findClose(wrapper: VueWrapper) {
 
 function findTitleText(wrapper: VueWrapper) {
   return wrapper.findComponent(VCardTitle).find("span");
+}
+
+/** The tab list, which `Tabs` renders next to other root nodes, so its own `element` isn't it */
+function findTabList() {
+  return document.querySelector('[role="tablist"]');
+}
+
+function findTabs(wrapper: VueWrapper) {
+  return wrapper.findAllComponents(VTab);
 }
 
 function findButtons(wrapper: VueWrapper) {

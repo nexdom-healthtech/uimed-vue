@@ -1,4 +1,10 @@
-import { expectNoA11yViolations, gotoPage, pauseClock, selectOption } from "@e2e/utils.ts";
+import {
+  expectNoA11yViolations,
+  gotoPage,
+  pauseClock,
+  selectOption,
+  waitForAnimations,
+} from "@e2e/utils.ts";
 import { test, expect, type Locator, type Page } from "@playwright/test";
 
 const actionDuration = 1500;
@@ -356,6 +362,97 @@ test.describe("dialog", () => {
     });
   });
 
+  test.describe("tabs", () => {
+    test("places horizontal tabs between the title and the content, from edge to edge", async ({
+      page,
+    }) => {
+      const dialog = await openTabs(page, "btn-tabs");
+      const tabList = dialog.getByRole("tablist");
+      const card = await getBox(dialog.locator(".v-card"));
+      const tabs = await getBox(tabList);
+      const title = await getBox(dialog.locator(".v-card-title"));
+      const content = await getBox(dialog.locator(".v-card-text"));
+
+      await expect(dialog).toHaveAccessibleName("Pedido #1024");
+      expect(tabs.x).toBe(card.x);
+      expect(tabs.width).toBe(card.width);
+      expect(tabs.y).toBeGreaterThan(title.y + title.height - 1);
+      expect(content.y).toBeGreaterThanOrEqual(tabs.y + tabs.height);
+      await expect(page.getByTestId("dialog-tabs-content").getByRole("tabpanel")).toHaveText(
+        "3 itens, R$ 450,00 no total.",
+      );
+    });
+
+    test("switches the content of the horizontal tabs, keeping them in place while it scrolls", async ({
+      page,
+    }) => {
+      const dialog = await openTabs(page, "btn-tabs");
+      const history = dialog.getByRole("tab", { name: "Histórico" });
+      const content = dialog.locator(".v-card-text");
+
+      await page.keyboard.press("End");
+      await page.keyboard.press("Enter");
+      await expect(history).toHaveAttribute("aria-selected", "true");
+      const lastEntry = dialog.getByText("40. Pedido atualizado.");
+      await expect(lastEntry).not.toBeInViewport();
+
+      const tabsHeight = (await getBox(dialog.getByRole("tablist"))).height;
+
+      await lastEntry.scrollIntoViewIfNeeded();
+
+      await expect(lastEntry).toBeInViewport();
+      await expect(history).toBeInViewport();
+      // The long content doesn't squeeze the tabs, nor scroll over them
+      expect((await getBox(dialog.getByRole("tablist"))).height).toBe(tabsHeight);
+      expect(tabsHeight).toBeGreaterThanOrEqual(48);
+      expect((await getBox(content)).y).toBeGreaterThanOrEqual(
+        (await getBox(dialog.getByRole("tablist"))).y + tabsHeight,
+      );
+      await expect(dialog.getByText("Pedido #1024")).toBeInViewport();
+      expect(await content.evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
+    });
+
+    test("places vertical tabs at the left edge, beside the content", async ({ page }) => {
+      const dialog = await openTabs(page, "btn-tabs-vertical");
+      const tabList = dialog.getByRole("tablist");
+      const card = await getBox(dialog.locator(".v-card"));
+      const tabs = await getBox(tabList);
+      const content = await getBox(dialog.locator(".v-card-text"));
+
+      await expect(tabList).toHaveAttribute("aria-orientation", "vertical");
+      expect(tabs.x).toBe(card.x);
+      expect(content.x).toBeGreaterThanOrEqual(tabs.x + tabs.width);
+      expect(content.y).toBe(tabs.y);
+    });
+
+    test("switches the content of the vertical tabs, scrolling it beside them", async ({
+      page,
+    }) => {
+      const dialog = await openTabs(page, "btn-tabs-vertical");
+      const items = dialog.getByRole("tab", { name: "Itens" });
+      const history = dialog.getByRole("tab", { name: "Histórico" });
+      const content = dialog.locator(".v-card-text");
+
+      await page.keyboard.press("ArrowUp");
+      await expect(history).toBeFocused();
+      await page.keyboard.press("Enter");
+      await expect(history).toHaveAttribute("aria-selected", "true");
+      const lastEntry = dialog.getByText("40. Pedido atualizado.");
+      await expect(lastEntry).not.toBeInViewport();
+
+      await lastEntry.scrollIntoViewIfNeeded();
+
+      await expect(lastEntry).toBeInViewport();
+      await expect(items).toBeInViewport();
+      await expect(dialog.getByText("Pedido #1024")).toBeInViewport();
+      await expect(getAction(dialog, "Fechar")).toBeInViewport();
+      // The content's row scrolls, keeping the tabs at its top
+      expect(
+        await content.evaluate((element) => element.parentElement?.scrollTop ?? 0),
+      ).toBeGreaterThan(0);
+    });
+  });
+
   test.describe("confirmations from the dialog", () => {
     test("displays the confirmation over the dialog, handling Esc on top", async ({ page }) => {
       await page.getByTestId("btn-confirm").click();
@@ -483,21 +580,28 @@ test.describe("dialog", () => {
       await expectNoA11yViolations(page);
     });
 
-    test("has no violations with a dialog open", async ({ page }) => {
-      for (const [testId, focused] of [
-        ["btn-basic", getAction(getDialog(page), "Fechar")],
-        ["btn-closing", getClose(getDialog(page))],
-        ["btn-form", getDialog(page).getByRole("textbox", { name: "Nome" })],
-      ] as const) {
+    // One dialog per test, since checking them all in both color schemes takes longer than a test's
+    // timeout in WebKit
+    for (const [testId, getFocused] of [
+      ["btn-basic", (dialog: Locator) => getAction(dialog, "Fechar")],
+      ["btn-closing", (dialog: Locator) => getClose(dialog)],
+      ["btn-form", (dialog: Locator) => dialog.getByRole("textbox", { name: "Nome" })],
+    ] as const) {
+      test(`has no violations with the dialog of ${testId} open`, async ({ page }) => {
         await page.getByTestId(testId).click();
-        await expect(focused).toBeFocused();
+        await expect(getFocused(getDialog(page))).toBeFocused();
 
         await expectNoA11yViolations(page);
+      });
+    }
 
-        await page.keyboard.press("Escape");
-        await expect(getDialog(page)).toBeHidden();
-      }
-    });
+    for (const testId of ["btn-tabs", "btn-tabs-vertical"]) {
+      test(`has no violations with the dialog of ${testId} open`, async ({ page }) => {
+        await openTabs(page, testId);
+
+        await expectNoA11yViolations(page);
+      });
+    }
   });
 
   test.describe("UI consistency", () => {
@@ -534,8 +638,32 @@ test.describe("dialog", () => {
       await expect(dialog.getByRole("button", { name: "Cancelar" })).toBeFocused();
       await expect(page).toHaveScreenshot();
     });
+
+    test("matches last screenshots with tabs", async ({ page }) => {
+      for (const testId of ["btn-tabs", "btn-tabs-vertical"]) {
+        const dialog = await openTabs(page, testId);
+        await expect(page).toHaveScreenshot();
+        await page.keyboard.press("Escape");
+        await expect(dialog).toBeHidden();
+      }
+    });
   });
 });
+
+/**
+ * Opens a dialog with tabs, focused on its first tab. The opener is centered so the page behind
+ * the dialog is the same on every run, and the mouse leaves it so no tab is hovered.
+ */
+async function openTabs(page: Page, testId: string) {
+  const opener = page.getByTestId(testId);
+  await opener.evaluate((element) => element.scrollIntoView({ block: "center" }));
+  await opener.click();
+  await page.mouse.move(0, 0);
+  const dialog = getDialog(page);
+  await expect(dialog.getByRole("tab", { name: "Itens" })).toBeFocused();
+  await waitForAnimations(page);
+  return dialog;
+}
 
 function getDialog(page: Page) {
   return page.getByRole("dialog");

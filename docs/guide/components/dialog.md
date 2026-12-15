@@ -263,6 +263,98 @@ const actions: DialogAction[] = [
 </script>
 ```
 
+### Com abas
+
+Para dividir o conteúdo da janela em abas, passe-as na prop `tabs`, que recebe as mesmas props do [`UTabs`](./tabs). A janela as exibe entre o título e o conteúdo, de ponta a ponta, e elas ficam fixas enquanto o conteúdo rola. A aba selecionada fica no `v-model:tab`, e o conteúdo de cada aba vai em um `UTabsContent` com o mesmo `v-model`, dentro da janela. Ao abrir, a janela coloca o foco na primeira aba.
+
+<demo>
+<u-button data-testid="btn-tabs" @click="tabsOpen = true">Ver pedido</u-button>
+<u-dialog v-model="tabsOpen" v-model:tab="tabsTab" title="Pedido #1024" :tabs="{ items: orderItems }" :actions="tabsActions" data-testid="dialog-tabs">
+<u-tabs-content v-model="tabsTab" data-testid="dialog-tabs-content">
+  <u-tabs-item value="itens">3 itens, R$ 450,00 no total.</u-tabs-item>
+  <u-tabs-item value="pagamento">Cartão de crédito, em 3 parcelas.</u-tabs-item>
+  <u-tabs-item value="entrega">Previsão de entrega em 5 dias úteis.</u-tabs-item>
+  <u-tabs-item value="historico"><p v-for="index in 40" :key="index">{{ index }}. Pedido atualizado.</p></u-tabs-item>
+</u-tabs-content>
+</u-dialog>
+</demo>
+
+```vue
+<template>
+  <u-button @click="open = true">Ver pedido</u-button>
+  <u-dialog v-model="open" v-model:tab="tab" title="Pedido #1024" :tabs="{ items }" :actions>
+    <u-tabs-content v-model="tab">
+      <u-tabs-item value="itens">3 itens, R$ 450,00 no total.</u-tabs-item>
+      <u-tabs-item value="pagamento">Cartão de crédito, em 3 parcelas.</u-tabs-item>
+      <u-tabs-item value="entrega">Previsão de entrega em 5 dias úteis.</u-tabs-item>
+      <u-tabs-item value="historico">
+        <p v-for="index in 40" :key="index">{{ index }}. Pedido atualizado.</p>
+      </u-tabs-item>
+    </u-tabs-content>
+  </u-dialog>
+</template>
+
+<script lang="ts" setup>
+import { ref } from "vue";
+import type { ComponentProps } from "vue-component-type-helpers";
+import { UButton, UDialog, UTabsContent, UTabsItem } from "@nexdom/uimed-vue/components";
+
+type DialogAction = NonNullable<ComponentProps<typeof UDialog>["actions"]>[number];
+
+const open = ref(false);
+const tab = ref<string | number>();
+const items = [
+  { title: "Itens", value: "itens" },
+  { title: "Pagamento", value: "pagamento" },
+  { title: "Entrega", value: "entrega" },
+  { title: "Histórico", value: "historico" },
+];
+
+const actions: DialogAction[] = [{ label: "Fechar", onClick: () => (open.value = false) }];
+</script>
+```
+
+### Com abas verticais
+
+Com `vertical: true` na prop `tabs`, as abas ficam junto à borda esquerda da janela, com o conteúdo ao lado, que rola sozinho. Use o tamanho `large`, para que as abas e o conteúdo caibam lado a lado.
+
+<demo>
+<u-button data-testid="btn-tabs-vertical" @click="verticalTabsOpen = true">Ver pedido</u-button>
+<u-dialog v-model="verticalTabsOpen" v-model:tab="verticalTabsTab" title="Pedido #1024" size="large" :tabs="{ items: orderItems, vertical: true }" :actions="verticalTabsActions" data-testid="dialog-tabs-vertical">
+<u-tabs-content v-model="verticalTabsTab" data-testid="dialog-tabs-vertical-content">
+  <u-tabs-item value="itens">3 itens, R$ 450,00 no total.</u-tabs-item>
+  <u-tabs-item value="pagamento">Cartão de crédito, em 3 parcelas.</u-tabs-item>
+  <u-tabs-item value="entrega">Previsão de entrega em 5 dias úteis.</u-tabs-item>
+  <u-tabs-item value="historico"><p v-for="index in 40" :key="index">{{ index }}. Pedido atualizado.</p></u-tabs-item>
+</u-tabs-content>
+</u-dialog>
+</demo>
+
+```vue
+<template>
+  <u-button @click="open = true">Ver pedido</u-button>
+  <u-dialog
+    v-model="open"
+    v-model:tab="tab"
+    title="Pedido #1024"
+    size="large"
+    :tabs="{ items, vertical: true }"
+    :actions
+  >
+    <u-tabs-content v-model="tab">
+      <u-tabs-item value="itens">3 itens, R$ 450,00 no total.</u-tabs-item>
+      <u-tabs-item value="pagamento">Cartão de crédito, em 3 parcelas.</u-tabs-item>
+      <u-tabs-item value="entrega">Previsão de entrega em 5 dias úteis.</u-tabs-item>
+      <u-tabs-item value="historico">
+        <p v-for="index in 40" :key="index">{{ index }}. Pedido atualizado.</p>
+      </u-tabs-item>
+    </u-tabs-content>
+  </u-dialog>
+</template>
+```
+
+O script é o mesmo do exemplo anterior.
+
 ### Confirmações a partir da janela
 
 Diálogos das composables [useDialog](../composables/use-dialog) e [useConfirm](../composables/use-confirm) abertos por uma ação aparecem sobre a janela. Ao fechá-los, o foco volta para a janela ou, se ela também tiver sido fechada, para o elemento que a abriu.
@@ -365,6 +457,8 @@ Experimente as combinações de props do componente.
     UForm,
     UMain,
     URow,
+    UTabsContent,
+    UTabsItem,
     UTextField,
   } from "../../../dist/components.js";
   import { useConfirm } from "../../../dist/composables.js";
@@ -408,6 +502,23 @@ Experimente as combinações de props do componente.
     isSaving.value = false;
     formOpen.value = false;
   }
+
+  const orderItems = [
+    { title: "Itens", value: "itens" },
+    { title: "Pagamento", value: "pagamento" },
+    { title: "Entrega", value: "entrega" },
+    { title: "Histórico", value: "historico" },
+  ];
+
+  const tabsOpen = ref(false);
+  const tabsTab = ref<string | number>();
+  const tabsActions: DialogAction[] = [{ label: "Fechar", onClick: () => (tabsOpen.value = false) }];
+
+  const verticalTabsOpen = ref(false);
+  const verticalTabsTab = ref<string | number>();
+  const verticalTabsActions: DialogAction[] = [
+    { label: "Fechar", onClick: () => (verticalTabsOpen.value = false) },
+  ];
 
   const sizeOpen = ref(false);
   const size = ref<DialogSize>("medium");
