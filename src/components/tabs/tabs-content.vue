@@ -12,10 +12,10 @@
  * @example
  * ```vue
  * <template>
- *   <u-tabs v-model="tab" :items="[{ title: 'Dados', value: 'dados' }, { title: 'Endereço', value: 'endereco' }]" />
+ *   <u-tabs v-model="tab" :items="[{ title: 'Itens', value: 'itens' }, { title: 'Entrega', value: 'entrega' }]" />
  *   <u-tabs-content v-model="tab">
- *     <u-tabs-item value="dados">Dados</u-tabs-item>
- *     <u-tabs-item value="endereco">Endereço</u-tabs-item>
+ *     <u-tabs-item value="itens">Itens</u-tabs-item>
+ *     <u-tabs-item value="entrega">Entrega</u-tabs-item>
  *   </u-tabs-content>
  * </template>
  * ```

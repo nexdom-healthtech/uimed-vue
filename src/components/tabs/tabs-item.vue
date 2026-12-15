@@ -14,7 +14,7 @@
  * ```vue
  * <template>
  *   <u-tabs-content v-model="tab">
- *     <u-tabs-item value="dados">Dados</u-tabs-item>
+ *     <u-tabs-item value="itens">Itens</u-tabs-item>
  *   </u-tabs-content>
  * </template>
  * ```

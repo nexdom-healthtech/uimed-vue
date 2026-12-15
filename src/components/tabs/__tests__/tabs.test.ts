@@ -74,6 +74,37 @@ describe("Tabs", () => {
       });
     });
 
+    describe("vertical", () => {
+      it("should lay out the tabs horizontally by default", () => {
+        const wrapper = mountTabs();
+
+        expect(wrapper.findComponent(VTabs).props("direction")).toBe("horizontal");
+        expect(findVTabs(wrapper).attributes("aria-orientation")).toBeUndefined();
+      });
+
+      it("should lay out the tabs vertically when set", () => {
+        const wrapper = mountTabs({ vertical: true });
+
+        expect(wrapper.findComponent(VTabs).props("direction")).toBe("vertical");
+        expect(findVTabs(wrapper).attributes("aria-orientation")).toBe("vertical");
+      });
+
+      it("should move the focus with the arrow keys up and down when set", async () => {
+        const wrapper = mountTabs({ vertical: true, modelValue: "data" }, true);
+        const tabs = findVTabList(wrapper).map((tab) => tab.element as HTMLElement);
+        tabs[0]!.focus();
+
+        await findVTabList(wrapper)[0]!.trigger("keydown", { key: "ArrowDown" });
+        expect(document.activeElement).toBe(tabs[1]);
+
+        await findVTabList(wrapper)[1]!.trigger("keydown", { key: "ArrowUp" });
+        expect(document.activeElement).toBe(tabs[0]);
+
+        expect(wrapper.emitted("update:modelValue")).toBeUndefined();
+        wrapper.unmount();
+      });
+    });
+
     describe("modelValue", () => {
       it("should select the tab of the given value", async () => {
         const wrapper = mountTabs({ modelValue: "address" });
@@ -154,7 +185,10 @@ describe("Tabs", () => {
   });
 });
 
-function mountTabs(props: { items?: TabsItem[]; modelValue?: TabsValue } = {}, attachTo?: boolean) {
+function mountTabs(
+  props: { items?: TabsItem[]; modelValue?: TabsValue; vertical?: boolean } = {},
+  attachTo?: boolean,
+) {
   return mount(Tabs, {
     props: { items, ...props },
     attrs: {

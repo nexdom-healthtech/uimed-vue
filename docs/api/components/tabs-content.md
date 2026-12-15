@@ -28,8 +28,8 @@ Compartilha o mesmo `v-model` com o `UTabs`, e deve vir logo depois dele.
 <template>
   <u-tabs v-model="tab" :items />
   <u-tabs-content v-model="tab">
-    <u-tabs-item value="dados">Nome, data de nascimento e documentos</u-tabs-item>
-    <u-tabs-item value="endereco">Rua, número, bairro e CEP</u-tabs-item>
+    <u-tabs-item value="itens">3 itens, R$ 450,00 no total</u-tabs-item>
+    <u-tabs-item value="entrega">Previsão de entrega em 5 dias úteis</u-tabs-item>
   </u-tabs-content>
 </template>
 
@@ -39,8 +39,8 @@ import { UTabs, UTabsContent, UTabsItem } from "@nexdom/uimed-vue/components";
 
 const tab = ref<string | number>();
 const items = [
-  { title: "Dados pessoais", value: "dados" },
-  { title: "Endereço", value: "endereco" },
+  { title: "Itens", value: "itens" },
+  { title: "Entrega", value: "entrega" },
 ];
 </script>
 ```

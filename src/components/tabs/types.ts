@@ -31,6 +31,15 @@ export type TabsProps = {
   items: TabsItem[];
 
   /**
+   * Stacks the tabs in a column instead of a row, with the selected tab's
+   * indicator on its left edge. The arrow keys up and down move the focus
+   * between them. Place the `UTabsContent` beside them, e.g. in the next
+   * column of a `URow`.
+   * @default false
+   */
+  vertical?: boolean;
+
+  /**
    * Component id to use on automated tests.
    */
   dataTestid?: string;
