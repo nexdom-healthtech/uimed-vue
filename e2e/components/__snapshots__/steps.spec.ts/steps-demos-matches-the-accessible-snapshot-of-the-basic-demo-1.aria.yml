@@ -1,0 +1,10 @@
+- text: Novo paciente
+- button "Dados pessoais" [disabled]
+- separator
+- button "Endereço" [disabled]
+- separator
+- button "Confirmação" [disabled]
+- text: Nome, data de nascimento e documentos
+- button "Voltar" [disabled]
+- button "Avançar"
+- text: "Passo atual: dados"
