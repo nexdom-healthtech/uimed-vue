@@ -23,7 +23,7 @@
   "vue.server.includeLanguages": ["vue", "markdown"],
   "cSpell.language": "en,pt,pt_BR",
   "sonarlint.connectedMode.project": {
-    "connectionId": "https-sonar-qube-public-services-dev-nexdom-tec-br",
+    "connectionId": "https-services-hml-nexdom-tec-br-sonar-qube-public",
     "projectKey": "UIMed-Vue"
   }
 }
