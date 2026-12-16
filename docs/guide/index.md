@@ -28,13 +28,15 @@ Os componentes a seguir possuem exemplos práticos de utilização dentro desta 
 | [Caixas de seleção](./components/checkbox)                             | Componente para caixa de seleção.                       |
 | [Campos de data e hora](./components/date-time-field)                  | Componente para campo de data e/ou hora.                |
 | [Campos de texto](./components/text-field)                             | Componente para campo de texto.                         |
+| [Chips](./components/chips)                                            | Componente para exibir filtros, status e outros itens.  |
 | [Componente base](./components/main)                                   | Componente raiz.                                        |
 | [Componentes de layout](./components/layout)                           | Componentes para seguir o grid system.                  |
 | [Abas](./components/tabs)                                              | Componente para organizar conteúdo em abas.             |
+| [Alertas](./components/alert)                                          | Componente para mensagens que ficam na tela.            |
 | [Agrupador de Conteúdo](./components/section)                          | Componente para agrupar conteúdo.                       |
 | [Conteúdo Expansível](./components/details)                            | Componente para expandir e recolher conteúdo.           |
 | [Etapas](./components/steps)                                           | Componente para guiar o usuário por um fluxo em etapas. |
-| [Etapas](./components/steps)                                           | Componente para guiar o usuário por um fluxo em etapas. |
+| [Dicas](./components/tip)                                              | Componente para exibir dicas junto a um elemento.       |
 | [Formulários](./components/form)                                       | Componente de formulário.                               |
 | [Imagens](./components/img)                                            | Componente para apresentação de imagens.                |
 | [Janelas modais](./components/dialog)                                  | Componente para apresentar conteúdo em janelas modais.  |
