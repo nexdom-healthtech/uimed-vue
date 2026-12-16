@@ -64,6 +64,7 @@ Em seguida vêm os ícones que os próprios componentes exibem, cujos nomes desc
 - Ações, como `help`, `search`, `showPassword`, `close` e `backToTop`.
 - Expansão de menus e grupos, como `dropdown`, `expand` e `collapse`, e navegação entre páginas, com `prev` e `next`.
 - Marcações da caixa de seleção: `checkboxOn` e `checkboxOff`.
+- Marcação dos passos concluídos das [etapas](./components/steps): `complete`.
 - Retorno ao usuário, nas cores das mensagens: `success`, `info`, `warning` e `error`.
 
 Use-os com a mesma função, para que o significado de cada ícone seja o mesmo em toda a aplicação.
@@ -141,6 +142,7 @@ Consulte o [botão de ícone](./components/icon-button) e o [Componente base](./
     "next",
     "checkboxOn",
     "checkboxOff",
+    "complete",
     "success",
     "info",
     "warning",

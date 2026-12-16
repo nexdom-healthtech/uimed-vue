@@ -14,6 +14,7 @@ import DateTimeField from "@/components/inputs/date-time-field/date-time-field.v
 import MaskField from "@/components/inputs/mask-field/mask-field.vue";
 import TextField from "@/components/inputs/text-field/text-field.vue";
 import NavigationMenu from "@/components/navigation-menu/navigation-menu.vue";
+import Steps from "@/components/steps/steps.vue";
 import Tabs from "@/components/tabs/tabs.vue";
 import useToast from "@/composables/dialogs/use-toast.ts";
 import { icons } from "@/consts/icons.ts";
@@ -172,6 +173,20 @@ describe("icon aliases", () => {
       window.innerWidth = 1024;
       window.dispatchEvent(new Event("resize"));
     }
+  });
+
+  it("should draw the check of the complete steps, also on the current, navigable step", async () => {
+    mountAttached(Steps, {
+      items: [
+        { title: "Dados", complete: true },
+        { title: "Endereço", icon: "home", complete: true },
+        { title: "Contato" },
+      ],
+      modelValue: 1,
+      navigable: true,
+    });
+
+    await expectDrawnAliases(["complete"]);
   });
 
   it("should draw the pagination of the data set", async () => {
