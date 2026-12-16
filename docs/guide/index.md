@@ -31,6 +31,7 @@ Os componentes a seguir possuem exemplos práticos de utilização dentro desta 
 | [Componente base](./components/main)                                   | Componente raiz.                                       |
 | [Componentes de layout](./components/layout)                           | Componentes para seguir o grid system.                 |
 | [Abas](./components/tabs)                                              | Componente para organizar conteúdo em abas.            |
+| [Alertas](./components/alert)                                          | Componente para mensagens que ficam na tela.           |
 | [Agrupador de Conteúdo](./components/section)                          | Componente para agrupar conteúdo.                      |
 | [Conteúdo Expansível](./components/details)                            | Componente para expandir e recolher conteúdo.          |
 | [Dicas](./components/tip)                                              | Componente para exibir dicas junto a um elemento.      |

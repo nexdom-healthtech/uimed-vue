@@ -116,6 +116,7 @@ export default defineConfig({
                 { text: "Agrupador de Conteúdo", link: "/guide/components/section" },
                 { text: "Conteúdo Expansível", link: "/guide/components/details" },
                 { text: "Janelas modais", link: "/guide/components/dialog" },
+                { text: "Alertas", link: "/guide/components/alert" },
                 { text: "Imagens", link: "/guide/components/img" },
                 { text: "Abas", link: "/guide/components/tabs" },
               ],
@@ -182,6 +183,7 @@ export default defineConfig({
           text: "Componentes",
           collapsed: false,
           items: [
+            { text: "UAlert", link: "/api/components/alert" },
             { text: "UAutocompleteField", link: "/api/components/autocomplete-field" },
             { text: "UButton", link: "/api/components/button" },
             { text: "UCheckbox", link: "/api/components/checkbox" },

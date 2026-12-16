@@ -2,6 +2,7 @@
 // the arrows of the pagination), and checks that every icon on the page is drawn. An alias missing
 // from `icons` draws nothing: its path is the name of an icon font class instead
 
+import Alert from "@/components/alert/alert.vue";
 import AppBar from "@/components/app-bar/app-bar.vue";
 import DataSet from "@/components/data-sets/data-set/data-set.vue";
 import Details from "@/components/details/details.vue";
@@ -55,6 +56,17 @@ describe("icon aliases", () => {
     }
 
     await expectDrawnAliases(["close", "success", "info", "warning", "error"]);
+  });
+
+  it.each([
+    ["positive", "success"],
+    ["informative", "info"],
+    ["caution", "warning"],
+    ["danger", "error"],
+  ] as const)("should draw the icon of the %s alert", async (color, alias) => {
+    mountAttached(Alert, { message: color, color });
+
+    await expectDrawnAliases([alias]);
   });
 
   it("should draw the clear button of the text field", async () => {

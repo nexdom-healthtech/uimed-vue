@@ -85,6 +85,7 @@ createApp(App).use(createUimed()).mount("#app");
 
 - `UMain` shows a "back to top" floating button on its own once the page scrolls past a screen, so don't add one to the screens.
 - A navigation menu item stays highlighted on the pages below its route's path (e.g. a form opened in a dialog at `/people/new` highlights the item of `/people`, but `/people-archive` doesn't), so give those pages paths below the item's. The root (`/`) only highlights on its own page, and when several items contain the page, only the one with the longest path is highlighted.
+- Show a message that must stay on the screen until the user resolves it (e.g. why some items can't be saved) with `UAlert` under the content it refers to, rendered with `v-if` while the condition exists. Use `useToast` only for temporary feedback on the result of an action, since toasts disappear on their own.
 - Icons are passed by name (e.g. `icon="cog"`), from the list in [`references/guide/icons.md`](references/guide/icons.md).
 - The components' internal texts, such as their messages and the names read by screen readers, are in Portuguese (pt-BR).
 
