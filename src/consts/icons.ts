@@ -11,6 +11,7 @@ import {
   mdiChartBox,
   mdiChartBoxOutline,
   mdiCheckboxBlankOutline,
+  mdiCheck,
   mdiCheckboxMarked,
   mdiCheckCircle,
   mdiChevronDown,
@@ -114,6 +115,8 @@ export const icons = {
   // Checkbox marks, named after the aliases of the underlying components
   checkboxOn: mdiCheckboxMarked,
   checkboxOff: mdiCheckboxBlankOutline,
+  // Mark of the complete steps, named after the alias of the underlying components
+  complete: mdiCheck,
   // Feedback, such as the toasts of each color
   success: mdiCheckCircle,
   info: mdiInformation,

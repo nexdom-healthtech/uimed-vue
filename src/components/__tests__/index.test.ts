@@ -25,6 +25,9 @@ describe("components", () => {
     expect(components.UTabsContent).not.toBeUndefined();
     expect(components.UTabsItem).not.toBeUndefined();
     expect(components.UTip).not.toBeUndefined();
+    expect(components.USteps).not.toBeUndefined();
+    expect(components.UStepsContent).not.toBeUndefined();
+    expect(components.UStepsItem).not.toBeUndefined();
     expect(components.UDetails).not.toBeUndefined();
     expect(components.UDetailsItem).not.toBeUndefined();
     expect(components.UImg).not.toBeUndefined();

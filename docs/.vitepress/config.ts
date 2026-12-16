@@ -118,6 +118,7 @@ export default defineConfig({
                 { text: "Janelas modais", link: "/guide/components/dialog" },
                 { text: "Imagens", link: "/guide/components/img" },
                 { text: "Abas", link: "/guide/components/tabs" },
+                { text: "Etapas", link: "/guide/components/steps" },
               ],
             },
             {
@@ -229,6 +230,15 @@ export default defineConfig({
             { text: "UMain", link: "/api/components/main" },
             { text: "UMaskField", link: "/api/components/mask-field" },
             { text: "UPageTransition", link: "/api/components/page-transition" },
+            {
+              text: "Steps",
+              collapsed: false,
+              items: [
+                { text: "USteps", link: "/api/components/steps" },
+                { text: "UStepsContent", link: "/api/components/steps-content" },
+                { text: "UStepsItem", link: "/api/components/steps-item" },
+              ],
+            },
             { text: "UTable", link: "/api/components/table" },
             {
               text: "Tabs",
