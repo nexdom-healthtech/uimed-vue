@@ -139,6 +139,7 @@ export default defineConfig({
               items: [
                 { text: "Botões", link: "/guide/components/button" },
                 { text: "Botões de ícone", link: "/guide/components/icon-button" },
+                { text: "Dicas", link: "/guide/components/tip" },
                 { text: "Links", link: "/guide/components/link" },
               ],
             },
@@ -237,6 +238,7 @@ export default defineConfig({
               ],
             },
             { text: "UTextField", link: "/api/components/text-field" },
+            { text: "UTip", link: "/api/components/tip" },
           ],
         },
         {

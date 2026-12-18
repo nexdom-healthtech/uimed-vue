@@ -167,6 +167,9 @@ The components use the same map for the icons they draw on their own (e.g. `icon
 - Vuetify's navigation drawer only expands its rail (`rail` with `expand-on-hover`) on its own `mouseenter`/`mouseleave` events, through an internal hover state, and its `rail` prop can't expand it over the page without pushing the content aside
   - To expand the navigation menu's rail on keyboard focus (and by the search shortcut), and to keep it expanded when the mouse leaves with the focus inside, `useNavigationRail` (`src/composables/navigation/use-navigation-rail.ts`) dispatches synthetic `mouseenter`/`mouseleave` events on the drawer, which its own listeners ignore.
   - When Vuetify expands the rail on focus, or lets it be expanded over the page through a prop, we should remove the synthetic events. Failing unit or E2E tests of the rail's focus after a Vuetify update are the sign that its internal hover state changed.
+- Vuetify's tooltip points its activator's `aria-describedby` to the tooltip itself, whose text is hidden (`display: none`) while it's closed, so the element has no description until the tooltip opens. Its default `eager` also keeps every closed tooltip as an element with the `tooltip` role and no visible text (which axe reports as `aria-tooltip-name`), and renders it during hydration, which the server didn't render
+  - To fix it, `UTip` (`src/components/tip/tip.vue`) renders the description in a `hidden` element of its own, which `aria-describedby` reads even though it's hidden, points the activator to it through `activator-props`, and turns `eager` off, so the tooltip only exists while open.
+  - When Vuetify's tooltip describes its activator while closed, we should remove the hidden element. Its unit test only checks our element, so check the tooltip's own `aria-describedby` after a Vuetify update.
 
 ## Documentation
 
