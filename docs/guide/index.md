@@ -33,6 +33,7 @@ Os componentes a seguir possuem exemplos práticos de utilização dentro desta 
 | [Abas](./components/tabs)                                              | Componente para organizar conteúdo em abas.            |
 | [Agrupador de Conteúdo](./components/section)                          | Componente para agrupar conteúdo.                      |
 | [Conteúdo Expansível](./components/details)                            | Componente para expandir e recolher conteúdo.          |
+| [Dicas](./components/tip)                                              | Componente para exibir dicas junto a um elemento.      |
 | [Formulários](./components/form)                                       | Componente de formulário.                              |
 | [Imagens](./components/img)                                            | Componente para apresentação de imagens.               |
 | [Janelas modais](./components/dialog)                                  | Componente para apresentar conteúdo em janelas modais. |

@@ -1,4 +1,5 @@
 import { onMounted, toValue, watch, type MaybeRefOrGetter } from "vue";
+import { focusableSelector } from "@/utils/focusable.ts";
 
 interface DialogFocus {
   isOpen: () => boolean;
@@ -11,29 +12,16 @@ interface DialogFocus {
 const closedDialogs = new WeakMap<Element, DialogFocus>();
 
 /**
- * Elements that can get the focus when the dialog opens. The first one in the dialog gets it, unless
- * it's the close button.
- */
-const focusable = [
-  "button:not([disabled])",
-  "[href]",
-  'input:not([disabled]):not([type="hidden"])',
-  "select:not([disabled])",
-  "textarea:not([disabled])",
-  '[tabindex]:not([tabindex="-1"])',
-].join(", ");
-
-/**
  * Focusable elements other than the dialog's close button, marked with `data-u-dialog-close`,
  * which only gets the focus when it's the only one.
  */
-const focusableExceptClose = `:is(${focusable}):not([data-u-dialog-close])`;
+const focusableExceptClose = `:is(${focusableSelector}):not([data-u-dialog-close])`;
 
 /**
  * Focusable elements that aren't disabled through `aria-disabled`, such as the close button while an
  * action loads, which keyboard navigation skips. Without one, the focus stays on the dialog itself.
  */
-const focusableEnabled = `:is(${focusable}):not([aria-disabled="true"])`;
+const focusableEnabled = `:is(${focusableSelector}):not([aria-disabled="true"])`;
 
 /**
  * Moves the focus into a dialog once it opens and back to where it was when it closes, including

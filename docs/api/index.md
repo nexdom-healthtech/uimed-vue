@@ -49,7 +49,8 @@ const apis = [
             { text: "Tabs", link: "./components/tabs" },
             { text: "TabsContent", link: "./components/tabs-content" },
             { text: "TabsItem", link: "./components/tabs-item" },
-            { text: "TextField", link: "./components/text-field" }
+            { text: "TextField", link: "./components/text-field" },
+            { text: "Tip", link: "./components/tip" }
         ]
     },
     {
