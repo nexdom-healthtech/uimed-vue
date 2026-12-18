@@ -1,9 +1,19 @@
 import { AxeBuilder } from "@axe-core/playwright";
 import { expect, type Locator, type Page } from "@playwright/test";
 
+/**
+ * Opens a docs page and waits for Vue to hydrate it. The docs are rendered on the server, so the
+ * demos show before their scripts run: a field typed into before then (e.g. a mask field, whose
+ * mask is set up on mount) keeps the raw text, which made the typing tests fail under load. Vue sets
+ * `__vue_app__` on the app's element (VitePress's `#app`) once the hydration and its mount hooks end.
+ */
 export async function gotoPage(page: Page, url: string) {
   await page.goto(url);
   await page.locator("h1").waitFor({ state: "visible" });
+  await page.waitForFunction(() => {
+    const app = document.querySelector("#app");
+    return !!app && "__vue_app__" in app;
+  });
 }
 
 /**
