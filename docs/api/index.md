@@ -45,6 +45,7 @@ const apis = [
             { text: "Main", link: './components/main' },
             { text: "MaskField", link: "./components/mask-field" },
             { text: "PageTransition", link: "./components/page-transition" },
+            { text: "SideContent", link: "./components/side-content" },
             { text: "Table", link: "./components/table" },
             { text: "Tabs", link: "./components/tabs" },
             { text: "TabsContent", link: "./components/tabs-content" },

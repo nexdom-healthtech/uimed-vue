@@ -43,6 +43,13 @@ describe("Main", () => {
     expect(dialog.exists()).toBeTruthy();
   });
 
+  it("should render the element where the side content panels are placed at the root of the app", () => {
+    const target = wrapper.find(".v-application__wrap > div[id]:empty");
+
+    expect(target.exists()).toBe(true);
+    expect(target.attributes("id")).toBeTruthy();
+  });
+
   describe("back to top", () => {
     let backToTopWrapper: ReturnType<typeof mountMain>;
     let contentTop = 0;

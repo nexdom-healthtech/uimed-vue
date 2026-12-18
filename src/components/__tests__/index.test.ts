@@ -30,6 +30,7 @@ describe("components", () => {
     expect(components.UDataSet).not.toBeUndefined();
     expect(components.UDataSetItem).not.toBeUndefined();
     expect(components.UDialog).not.toBeUndefined();
+    expect(components.USideContent).not.toBeUndefined();
     expect(components.UPageTransition).not.toBeUndefined();
   });
 

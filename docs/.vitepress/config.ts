@@ -116,6 +116,7 @@ export default defineConfig({
                 { text: "Agrupador de Conteúdo", link: "/guide/components/section" },
                 { text: "Conteúdo Expansível", link: "/guide/components/details" },
                 { text: "Janelas modais", link: "/guide/components/dialog" },
+                { text: "Painéis laterais", link: "/guide/components/side-content" },
                 { text: "Imagens", link: "/guide/components/img" },
                 { text: "Abas", link: "/guide/components/tabs" },
               ],
@@ -226,6 +227,7 @@ export default defineConfig({
             { text: "UMain", link: "/api/components/main" },
             { text: "UMaskField", link: "/api/components/mask-field" },
             { text: "UPageTransition", link: "/api/components/page-transition" },
+            { text: "USideContent", link: "/api/components/side-content" },
             { text: "UTable", link: "/api/components/table" },
             {
               text: "Tabs",

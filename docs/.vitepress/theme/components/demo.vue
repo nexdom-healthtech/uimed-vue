@@ -12,6 +12,7 @@ interface Props {
   contained?: boolean;
   itemsCenter?: boolean;
   unpadded?: boolean;
+  clipped?: boolean;
 }
 
 const props = defineProps<Props>();
@@ -20,6 +21,7 @@ const classes = computed(() => ({
   "demo-contained": props.contained,
   "demo-items-center": props.itemsCenter,
   "demo-unpadded": props.unpadded,
+  "demo-clipped": props.clipped,
 }));
 </script>
 
@@ -61,6 +63,15 @@ const classes = computed(() => ({
 
   &-col {
     flex-direction: column;
+  }
+
+  // Clips what slides out of a contained demo, such as a closed side content panel, which would
+  // otherwise show beside it and widen the page. `clip`, unlike `hidden`, can't be scrolled either:
+  // focusing an element that's still sliding in would scroll the demo's content sideways. Only on
+  // the demos that need it, since it also clips the shadows at the demo's edges (e.g. the app bar's)
+  &-clipped,
+  .dark &-clipped {
+    overflow: clip;
   }
 }
 

@@ -30,6 +30,10 @@
 
     <app-footer v-if="props.footer?.description" v-bind="props.footer" />
 
+    <!-- Where the side content panels are placed, at the root of the app, so their scrim covers all
+    of it -->
+    <div :id="sideContentTargetId" />
+
     <!-- After the footer, so the layout places it above the footer -->
     <back-to-top v-scroll="onScroll" :active="visible" @click="backToTop" />
   </v-app>
@@ -69,6 +73,7 @@ import DialogHost from "@/components/dialogs/dialog-host.vue";
 import useVuetifyBackgroundColor from "@/composables/colors/use-vuetify-background-color.ts";
 import { useMobileNavigation } from "@/composables/navigation/use-navigation-rail.ts";
 import useBackToTop from "@/composables/navigation/use-back-to-top.ts";
+import { provideSideContentTarget } from "@/composables/dialogs/use-side-content-target.ts";
 import { computed, ref, useTemplateRef } from "vue";
 
 const props = defineProps<MainProps>();
@@ -90,6 +95,8 @@ const backgroundClass = useVuetifyBackgroundColor(() => props.background);
 
 const notificationsOpen = defineModel<boolean>("notificationsOpen", { default: false });
 const navigationMenuOpen = ref<boolean>(false);
+
+const sideContentTargetId = provideSideContentTarget();
 
 const { visible, onScroll, backToTop } = useBackToTop(useTemplateRef("main"));
 </script>
