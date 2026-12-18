@@ -32,6 +32,7 @@ describe("components", () => {
     expect(components.UDataSetItem).not.toBeUndefined();
     expect(components.UDialog).not.toBeUndefined();
     expect(components.UPageTransition).not.toBeUndefined();
+    expect(components.UAlert).not.toBeUndefined();
   });
 
   it("should prefix every exported component with 'U'", () => {
