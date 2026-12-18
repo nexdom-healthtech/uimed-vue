@@ -117,6 +117,7 @@ export default defineConfig({
                 { text: "Conteúdo Expansível", link: "/guide/components/details" },
                 { text: "Janelas modais", link: "/guide/components/dialog" },
                 { text: "Alertas", link: "/guide/components/alert" },
+                { text: "Painéis laterais", link: "/guide/components/side-content" },
                 { text: "Imagens", link: "/guide/components/img" },
                 { text: "Abas", link: "/guide/components/tabs" },
                 { text: "Etapas", link: "/guide/components/steps" },
@@ -241,6 +242,7 @@ export default defineConfig({
                 { text: "UStepsItem", link: "/api/components/steps-item" },
               ],
             },
+            { text: "USideContent", link: "/api/components/side-content" },
             { text: "UTable", link: "/api/components/table" },
             {
               text: "Tabs",

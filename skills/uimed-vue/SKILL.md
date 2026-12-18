@@ -84,6 +84,7 @@ createApp(App).use(createUimed()).mount("#app");
   ```
 
 - `UMain` shows a "back to top" floating button on its own once the page scrolls past a screen, so don't add one to the screens.
+- Put a list's filters that don't fit in its bar in a `USideContent`, not in a `UDialog`, so the user keeps seeing the list. Use it inside `UMain`, which it requires, and let it edit a copy of the filters made when it opens: its actions apply or reset the copy, and closing it any other way discards the changes.
 - A navigation menu item stays highlighted on the pages below its route's path (e.g. a form opened in a dialog at `/people/new` highlights the item of `/people`, but `/people-archive` doesn't), so give those pages paths below the item's. The root (`/`) only highlights on its own page, and when several items contain the page, only the one with the longest path is highlighted.
 - Show a message that must stay on the screen until the user resolves it (e.g. why some items can't be saved) with `UAlert` under the content it refers to, rendered with `v-if` while the condition exists. Use `useToast` only for temporary feedback on the result of an action, since toasts disappear on their own.
 - Icons are passed by name (e.g. `icon="cog"`), from the list in [`references/guide/icons.md`](references/guide/icons.md).
