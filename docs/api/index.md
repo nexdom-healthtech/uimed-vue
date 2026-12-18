@@ -50,6 +50,7 @@ const apis = [
             { text: "Steps", link: "./components/steps" },
             { text: "StepsContent", link: "./components/steps-content" },
             { text: "StepsItem", link: "./components/steps-item" },
+            { text: "SideContent", link: "./components/side-content" },
             { text: "Table", link: "./components/table" },
             { text: "Tabs", link: "./components/tabs" },
             { text: "TabsContent", link: "./components/tabs-content" },

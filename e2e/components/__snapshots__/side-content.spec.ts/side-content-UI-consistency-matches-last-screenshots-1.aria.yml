@@ -1,0 +1,11 @@
+- dialog "Filtros":
+    - text: ""
+    - button "Fechar"
+    - text: Ativa
+    - combobox "Situação"
+    - text: Situação
+    - alert
+    - checkbox "Somente incompletos"
+    - text: Somente incompletos
+    - button "Limpar filtros"
+    - button "Aplicar"
