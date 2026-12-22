@@ -27,6 +27,18 @@ describe("FieldLoader", () => {
     expect(progress.props("color")).toBeUndefined();
   });
 
+  it("should keep the bar in the flow at its default location by default", () => {
+    const progress = findProgress(mountFieldLoader({ isActive: true }));
+    expect(progress.props("absolute")).toBe(false);
+    expect(progress.props("location")).toBe("top");
+  });
+
+  it("should position the bar at the bottom of its container when absolute", () => {
+    const progress = findProgress(mountFieldLoader({ isActive: true, absolute: true }));
+    expect(progress.props("absolute")).toBe(true);
+    expect(progress.props("location")).toBe("bottom");
+  });
+
   it("should not inherit unexpected attributes", () => {
     const wrapper = mountFieldLoader({ isActive: true }, { class: "random-class" });
     expect(wrapper.classes()).not.toContain("random-class");
@@ -34,7 +46,7 @@ describe("FieldLoader", () => {
 });
 
 function mountFieldLoader(
-  props: { isActive: boolean; color?: string },
+  props: { isActive: boolean; color?: string; absolute?: boolean },
   attrs: Record<string, unknown> = {},
 ) {
   return mount(FieldLoader, {

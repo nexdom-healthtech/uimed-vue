@@ -26,6 +26,7 @@ Os componentes a seguir possuem exemplos práticos de utilização dentro desta 
 | [Campos com máscara](./components/mask-field)                          | Componente para campo de texto com máscara.              |
 | [Campos com preenchimento automático](./components/autocomplete-field) | Componente para autocomplete/combobox.                   |
 | [Caixas de seleção](./components/checkbox)                             | Componente para caixa de seleção.                        |
+| [Campos de código](./components/otp-field)                             | Componente para códigos de uso único (OTP).              |
 | [Campos de data e hora](./components/date-time-field)                  | Componente para campo de data e/ou hora.                 |
 | [Campos de texto](./components/text-field)                             | Componente para campo de texto.                          |
 | [Chips](./components/chips)                                            | Componente para exibir filtros, status e outros itens.   |

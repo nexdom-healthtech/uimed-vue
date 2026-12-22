@@ -132,6 +132,7 @@ export default defineConfig({
                   text: "Campos com preenchimento automático",
                   link: "/guide/components/autocomplete-field",
                 },
+                { text: "Campos de código", link: "/guide/components/otp-field" },
                 { text: "Campos de data e hora", link: "/guide/components/date-time-field" },
                 { text: "Campos de texto", link: "/guide/components/text-field" },
                 { text: "Formulários", link: "/guide/components/form" },
@@ -234,6 +235,7 @@ export default defineConfig({
             { text: "ULink", link: "/api/components/link" },
             { text: "UMain", link: "/api/components/main" },
             { text: "UMaskField", link: "/api/components/mask-field" },
+            { text: "UOtpField", link: "/api/components/otp-field" },
             { text: "UPageTransition", link: "/api/components/page-transition" },
             {
               text: "Steps",

@@ -1,0 +1,4 @@
+- text: Código de verificação
+- textbox "Código de verificação"
+- alert
+- paragraph: 'v-model: ""'
