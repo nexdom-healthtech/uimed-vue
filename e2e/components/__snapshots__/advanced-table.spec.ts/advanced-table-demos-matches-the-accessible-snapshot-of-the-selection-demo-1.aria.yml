@@ -1,0 +1,59 @@
+- status: 1 item selecionado
+- button "Limpar seleção"
+- button "Reenviar 1"
+- button "Descartar 1"
+- table:
+    - rowgroup:
+        - row "Selecionar todos Processo Sistema Situação Tentativas":
+            - columnheader "Selecionar todos":
+                - checkbox "Selecionar todos" [checked=mixed]
+            - columnheader "Processo"
+            - columnheader "Sistema"
+            - columnheader "Situação"
+            - columnheader "Tentativas"
+    - rowgroup:
+        - row "Selecionar Cadastro de beneficiário Cadastro de beneficiário Portal Erro 3":
+            - cell "Selecionar Cadastro de beneficiário":
+                - checkbox "Selecionar Cadastro de beneficiário" [checked]
+            - cell "Cadastro de beneficiário"
+            - cell "Portal"
+            - cell "Erro"
+            - cell "3"
+        - row "Selecionar Autorização de exame Autorização de exame Prestador Pendente 1":
+            - cell "Selecionar Autorização de exame":
+                - checkbox "Selecionar Autorização de exame"
+            - cell "Autorização de exame"
+            - cell "Prestador"
+            - cell "Pendente"
+            - cell "1"
+        - row "Selecionar Envio de fatura Envio de fatura Financeiro Concluído 1":
+            - cell "Selecionar Envio de fatura":
+                - checkbox "Selecionar Envio de fatura"
+            - cell "Envio de fatura"
+            - cell "Financeiro"
+            - cell "Concluído"
+            - cell "1"
+        - row "Selecionar Reajuste de contrato Reajuste de contrato Comercial Erro 5":
+            - cell "Selecionar Reajuste de contrato":
+                - checkbox "Selecionar Reajuste de contrato"
+            - cell "Reajuste de contrato"
+            - cell "Comercial"
+            - cell "Erro"
+            - cell "5"
+        - row "Selecionar Baixa de mensalidade Baixa de mensalidade Financeiro Concluído 2":
+            - cell "Selecionar Baixa de mensalidade":
+                - checkbox "Selecionar Baixa de mensalidade"
+            - cell "Baixa de mensalidade"
+            - cell "Financeiro"
+            - cell "Concluído"
+            - cell "2"
+- navigation "Navegação de paginação":
+    - list:
+        - listitem:
+            - button "Página anterior" [disabled]
+        - listitem:
+            - button "Página atual, página 1"
+        - listitem:
+            - button "Ir à página 2"
+        - listitem:
+            - button "Próxima página"

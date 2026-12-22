@@ -1,0 +1,31 @@
+- table:
+    - rowgroup:
+        - row "Processo Sistema Situação Tentativas Ações":
+            - columnheader "Processo"
+            - columnheader "Sistema"
+            - columnheader "Situação"
+            - columnheader "Tentativas"
+            - columnheader "Ações"
+    - rowgroup:
+        - row "Cadastro de beneficiário Portal Erro 3 Corrigir Excluir":
+            - cell "Cadastro de beneficiário"
+            - cell "Portal"
+            - cell "Erro"
+            - cell "3"
+            - cell "Corrigir Excluir":
+                - button "Corrigir"
+                - button "Excluir"
+        - row "Autorização de exame Prestador Pendente 1 Excluir":
+            - cell "Autorização de exame"
+            - cell "Prestador"
+            - cell "Pendente"
+            - cell "1"
+            - cell "Excluir":
+                - button "Excluir"
+        - row "Envio de fatura Financeiro Concluído 1 Excluir":
+            - cell "Envio de fatura"
+            - cell "Financeiro"
+            - cell "Concluído"
+            - cell "1"
+            - cell "Excluir":
+                - button "Excluir"

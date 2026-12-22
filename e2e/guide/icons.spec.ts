@@ -151,6 +151,11 @@ test.describe("icons", () => {
   test.describe("UI consistency", () => {
     test("matches last screenshot", async ({ page }) => {
       await page.evaluate(() => document.fonts.ready);
+      // Chromium lays out the icons' names in one monospace font and switches to another, a pixel
+      // shorter, on the first full-page capture. Without this capture, the first one of the check
+      // never matches the baseline, and the retries until the page is stable exceed the timeout
+      // when the browsers run in parallel
+      await page.screenshot({ fullPage: true });
       await expect(page).toHaveScreenshot({ fullPage: true });
     });
   });

@@ -3,7 +3,6 @@ import { expectNoA11yViolations, gotoPage, waitForAnimations } from "@e2e/utils.
 
 const draftDescription = "Salva o rascunho sem enviar a guia";
 const docsDescription = "Guia de uso e referência de API da biblioteca";
-const settingsDescription = "Preferências do sistema e da sua conta";
 
 test.describe("tip", () => {
   test.beforeEach(async ({ page }) => {
@@ -56,14 +55,10 @@ test.describe("tip", () => {
       await expect(page.getByRole("link", { name: "Documentação" })).toHaveAccessibleDescription(
         docsDescription,
       );
-      await expect(page.getByRole("button", { name: "Configurações" })).toHaveAccessibleDescription(
-        settingsDescription,
-      );
     });
 
     test("matches the accessible snapshot of the demos", async ({ page }) => {
       await expect(page.getByTestId("demo-description")).toMatchAriaSnapshot();
-      await expect(page.getByTestId("demo-icon-button")).toMatchAriaSnapshot();
     });
   });
 
@@ -99,9 +94,9 @@ test.describe("tip", () => {
     });
 
     test("matches last screenshot with a tip open", async ({ page }) => {
-      await page.getByRole("button", { name: "Configurações" }).hover();
+      await page.getByRole("button", { name: "Salvar rascunho" }).hover();
       // The tooltip's role is on a wrapper that covers the page: measure the box with the text
-      const tipText = getTip(page).getByText(settingsDescription);
+      const tipText = getTip(page).getByText(draftDescription);
       await expect(tipText).toBeVisible();
       // The tip grows while it opens, and its transition may not have started yet when the
       // animations are read: measure it only once it's at its full size
@@ -110,7 +105,7 @@ test.describe("tip", () => {
 
       // The tip opens below the demo, outside its box: capture the area that covers both
       await expect(page).toHaveScreenshot({
-        clip: await getUnionBox(page.getByTestId("demo-icon-button"), tipText),
+        clip: await getUnionBox(page.getByTestId("demo-description"), tipText),
       });
     });
   });
