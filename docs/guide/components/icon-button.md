@@ -10,6 +10,8 @@ Use-o para ações que o ícone basta para identificar, como editar um registro 
 
 O ícone é ignorado pelos leitores de tela, que anunciam no lugar dele o texto da prop `label`, obrigatória. Por isso, esse texto deve descrever a ação do botão (por exemplo, "Editar paciente"), e não o desenho do ícone (por exemplo, "Lápis").
 
+O botão também exibe o texto da `label` como uma [dica](./tip) abaixo dele, enquanto o ponteiro do mouse está sobre ele ou enquanto ele tem o foco do teclado, para quem não reconhece o ícone. A dica é apenas visual: como a `label` já é o nome do botão, os leitores de tela não a anunciam de novo como descrição. Por isso, não envolva o botão com o `UTip`.
+
 ## Propriedades
 
 ### Ícone
@@ -34,9 +36,33 @@ import { UIconButton } from "@nexdom/uimed-vue/components";
 </script>
 ```
 
+### Variantes
+
+A prop `variant` define o estilo do botão: `primary`, o padrão, preenche um círculo com a cor do botão, e `secondary` exibe apenas o ícone, sem preenchimento. Use `secondary` para ações que se repetem na página, como as ações de cada linha de uma [tabela avançada](./advanced-table), para que elas não concorram com as demais.
+
+<demo data-testid="demo-variants">
+<u-icon-button icon="edit" label="Alterar" variant="primary" />
+<u-icon-button icon="edit" label="Alterar registro" variant="secondary" />
+<u-icon-button icon="delete" label="Excluir registro" variant="secondary" color="danger" />
+</demo>
+
+```vue
+<template>
+  <u-icon-button icon="edit" label="Alterar" variant="primary" />
+  <u-icon-button icon="edit" label="Alterar registro" variant="secondary" />
+  <u-icon-button icon="delete" label="Excluir registro" variant="secondary" color="danger" />
+</template>
+
+<script lang="ts" setup>
+import { UIconButton } from "@nexdom/uimed-vue/components";
+</script>
+```
+
 ### Cores
 
 A prop `color` aceita um dos valores da paleta do componente: `primary`, `secondary`, `tertiary`, `positive`, `informative`, `caution` ou `danger`. O padrão é `primary`.
+
+Na variante `primary`, a cor preenche o botão. Na variante `secondary`, ela é a cor do ícone, em um tom mais escuro, que mantém o contraste com o fundo.
 
 <demo data-testid="demo-colors">
 <u-icon-button icon="account" label="Perfil" color="primary" />
@@ -98,7 +124,7 @@ function onClick() {
 Experimente as combinações de props do componente.
 
 <playground v-model:actions="playgroundActions">
-<u-icon-button :icon="playgroundActions.icon.value" :color="playgroundActions.color.value" label="Pré-visualização" data-testid="icon-btn-preview" />
+<u-icon-button :icon="playgroundActions.icon.value" :variant="playgroundActions.variant.value" :color="playgroundActions.color.value" label="Pré-visualização" data-testid="icon-btn-preview" />
 </playground>
 
 ## Ver também
@@ -118,6 +144,7 @@ Consulte a referência de [API do UIconButton](../../api/components/icon-button)
 
   type Props = ComponentProps<typeof UIconButton>
   const playgroundIconOptions: Array<Props["icon"]> = ["home", "homeAlternative", "calendar", "accountGroup", "cog", "hospital"]
+  const playgroundVariantOptions: Array<Props["variant"]> = ["primary", "secondary"]
   const playgroundColorOptions: Array<Props["color"]> = ["primary", "secondary", "tertiary", "positive", "informative", "caution", "danger"]
 
   const playgroundActions = ref({
@@ -127,6 +154,13 @@ Consulte a referência de [API do UIconButton](../../api/components/icon-button)
       value: playgroundIconOptions[0],
       dataTestid: "icon-btn-playground-icon",
       items: playgroundIconOptions
+    },
+    variant: {
+      type: "combobox",
+      label: "Variante",
+      value: playgroundVariantOptions[0],
+      dataTestid: "icon-btn-playground-variant",
+      items: playgroundVariantOptions
     },
     color: {
       type: "combobox",

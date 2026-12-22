@@ -22,12 +22,12 @@ Não há eventos.
 
 ```vue
 <template>
-  <u-tip description="Preferências do sistema e da sua conta">
-    <u-icon-button icon="cog" label="Configurações" />
+  <u-tip description="Salva o rascunho sem enviar a guia">
+    <u-button variant="secondary">Salvar rascunho</u-button>
   </u-tip>
 </template>
 
 <script lang="ts" setup>
-import { UIconButton, UTip } from "@nexdom/uimed-vue/components";
+import { UButton, UTip } from "@nexdom/uimed-vue/components";
 </script>
 ```
