@@ -6,8 +6,10 @@ const mdiIconPaths = Object.entries(mdiIcons);
 const mdiPaths = Object.values(mdiIcons);
 const mappedIcons = Object.entries(icons);
 const alternativeSuffix = "Alternative";
-// Names that share a drawing with another one, since the underlying components draw both by alias
+// Names that share a drawing with another one, since the underlying components draw at least one of
+// them by alias
 const sharedDrawings = [
+  ["backToTop", "sortAsc"],
   ["clear", "error"],
   ["dropdown", "subgroup"],
 ];

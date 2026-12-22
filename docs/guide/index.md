@@ -44,6 +44,7 @@ Os componentes a seguir possuem exemplos práticos de utilização dentro desta 
 | [Listagens](./components/data-set)                                     | Componente para listagem de dados.                       |
 | [Painéis laterais](./components/side-content)                          | Componente para apresentar conteúdo em painéis laterais. |
 | [Tabelas](./components/table)                                          | Componente para apresentação de dados em tabelas.        |
+| [Tabelas avançadas](./components/advanced-table)                       | Componente de tabela com ordenação, paginação e seleção. |
 | [Transição de páginas](./components/page-transition)                   | Componente para animar a troca de páginas.               |
 
 ### Composables

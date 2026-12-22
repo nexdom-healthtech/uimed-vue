@@ -61,7 +61,7 @@ export default {
 import { computed } from "vue";
 import { VTable } from "vuetify/components";
 import SkeletonLoader from "@/components/skeleton-loader/skeleton-loader.vue";
-import type { TableProps } from "@/components/table/types.ts";
+import type { TableProps } from "@/components/tables/table/types.ts";
 
 const props = defineProps<TableProps>();
 

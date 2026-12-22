@@ -4,6 +4,7 @@ import {
   mdiAccountGroupOutline,
   mdiAccountOutline,
   mdiAlertCircle,
+  mdiArrowDown,
   mdiArrowUp,
   mdiBellOutline,
   mdiCalendar,
@@ -25,6 +26,7 @@ import {
   mdiCloseCircle,
   mdiCog,
   mdiCogOutline,
+  mdiDelete,
   mdiEye,
   mdiEyeOff,
   mdiFileDocument,
@@ -41,6 +43,8 @@ import {
   mdiMagnify,
   mdiMenu,
   mdiMenuDown,
+  mdiMinusBox,
+  mdiPencil,
   mdiPill,
   mdiStethoscope,
   mdiWallet,
@@ -101,6 +105,8 @@ export const icons = {
   hidePassword: mdiEyeOff,
   close: mdiClose,
   backToTop: mdiArrowUp,
+  edit: mdiPencil,
+  delete: mdiDelete,
   // Same drawing as `error`: both are aliases of the underlying components
   clear: mdiCloseCircle,
   // Expansion of menus and groups. `dropdown` and `subgroup` (the month and year selection of the
@@ -115,6 +121,11 @@ export const icons = {
   // Checkbox marks, named after the aliases of the underlying components
   checkboxOn: mdiCheckboxMarked,
   checkboxOff: mdiCheckboxBlankOutline,
+  checkboxIndeterminate: mdiMinusBox,
+  // Sorting of the table columns, named after the aliases of the underlying components. `sortAsc`
+  // has the same drawing as `backToTop`
+  sortAsc: mdiArrowUp,
+  sortDesc: mdiArrowDown,
   // Mark of the complete steps, named after the alias of the underlying components
   complete: mdiCheck,
   // Feedback, such as the toasts of each color

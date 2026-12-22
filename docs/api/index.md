@@ -28,6 +28,7 @@ const apis = [
     {
         group: "Componentes",
         methods: [
+            { text: "AdvancedTable", link: "./components/advanced-table" },
             { text: "Alert", link: "./components/alert" },
             { text: "AutocompleteField", link: "./components/autocomplete-field" },
             { text: "Button", link: "./components/button" },
