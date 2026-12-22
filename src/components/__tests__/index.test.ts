@@ -14,6 +14,7 @@ describe("components", () => {
     expect(components.UTextField).not.toBeUndefined();
     expect(components.UDateTimeField).not.toBeUndefined();
     expect(components.UMaskField).not.toBeUndefined();
+    expect(components.UOtpField).not.toBeUndefined();
     expect(components.UContainer).not.toBeUndefined();
     expect(components.URow).not.toBeUndefined();
     expect(components.UColumn).not.toBeUndefined();

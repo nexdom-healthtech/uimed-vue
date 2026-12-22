@@ -8,6 +8,7 @@ export { default as UTextField } from "@/components/inputs/text-field/text-field
 export { default as UCheckbox } from "@/components/inputs/checkbox/checkbox.vue";
 export { default as UDateTimeField } from "@/components/inputs/date-time-field/date-time-field.vue";
 export { default as UMaskField } from "@/components/inputs/mask-field/mask-field.vue";
+export { default as UOtpField } from "@/components/inputs/otp-field/otp-field.vue";
 export { default as UContainer } from "@/components/grid/container/container.vue";
 export { default as URow } from "@/components/grid/row/row.vue";
 export { default as UColumn } from "@/components/grid/column/column.vue";

@@ -2,6 +2,8 @@
   <v-progress-linear
     :active="props.isActive"
     :color="props.color"
+    :absolute="props.absolute"
+    :location="props.absolute ? 'bottom' : undefined"
     height="2"
     indeterminate
     aria-hidden="true"
@@ -28,5 +30,12 @@ const props = defineProps<{
    * Whether the field is loading.
    */
   isActive: boolean;
+
+  /**
+   * Positions the bar at the bottom of its closest positioned ancestor, for
+   * fields whose loader isn't inside Vuetify's field (e.g. the OTP field, whose
+   * boxes are each a field).
+   */
+  absolute?: boolean;
 }>();
 </script>
