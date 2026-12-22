@@ -10,6 +10,8 @@ A dica aparece enquanto o ponteiro do mouse está sobre o elemento ou enquanto e
 
 Envolva com o `UTip` um elemento interativo, como um botão, um link ou um campo: a dica se liga ao primeiro elemento que pode receber o foco dentro dele. Não use dicas em textos ou ícones soltos, que não recebem o foco do teclado, nem para informações indispensáveis, já que a dica só aparece ao passar o mouse ou focar o elemento.
 
+Não envolva um [IconButton](./icon-button) com o `UTip`: o botão de ícone já exibe a sua `label` como dica.
+
 ## Propriedades
 
 ### Descrição
@@ -40,34 +42,6 @@ import { UButton, ULink, UTip } from "@nexdom/uimed-vue/components";
 </script>
 ```
 
-### Botões de ícone
-
-Em um [IconButton](./icon-button), a `label` já é o nome do botão anunciado pelos leitores de tela. Por isso, a `description` da dica deve complementar a `label`, e não repeti-la, para que o leitor de tela não anuncie o mesmo texto duas vezes.
-
-<demo data-testid="demo-icon-button">
-<u-tip description="Preferências do sistema e da sua conta" data-testid="tip-demo-icon-button">
-<u-icon-button icon="cog" label="Configurações" />
-</u-tip>
-<u-tip description="Consultas e exames marcados para hoje">
-<u-icon-button icon="calendar" label="Agenda" />
-</u-tip>
-</demo>
-
-```vue
-<template>
-  <u-tip description="Preferências do sistema e da sua conta">
-    <u-icon-button icon="cog" label="Configurações" />
-  </u-tip>
-  <u-tip description="Consultas e exames marcados para hoje">
-    <u-icon-button icon="calendar" label="Agenda" />
-  </u-tip>
-</template>
-
-<script lang="ts" setup>
-import { UIconButton, UTip } from "@nexdom/uimed-vue/components";
-</script>
-```
-
 ## Playground
 
 Experimente as combinações de props do componente.
@@ -84,7 +58,7 @@ Consulte a referência de [API do UTip](../../api/components/tip) para a lista c
 
 <script lang="ts" setup>
   import { ref } from "vue"
-  import { UButton, UIconButton, ULink, UTip } from "../../../dist/components.js"
+  import { UButton, ULink, UTip } from "../../../dist/components.js"
 
   const playgroundActions = ref({
     description: {

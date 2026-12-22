@@ -19,14 +19,14 @@
 <script lang="ts">
 /**
  * Short text shown next to an element while it's hovered or focused with the keyboard, such as a
- * hint of what an icon button does. Assistive technologies read the text as the element's
+ * hint of what a button does. Assistive technologies read the text as the element's
  * description.
  *
  * @example
  * ```vue
  * <template>
- *   <u-tip description="Preferências do sistema e da sua conta">
- *     <u-icon-button icon="cog" label="Configurações" @click="onClick" />
+ *   <u-tip description="Salva o rascunho sem enviar a guia">
+ *     <u-button variant="secondary" @click="onClick">Salvar rascunho</u-button>
  *   </u-tip>
  * </template>
  * ```
