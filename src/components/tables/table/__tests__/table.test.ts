@@ -1,7 +1,7 @@
 import { VSkeletonLoader, VTable } from "vuetify/components";
 import { mount, renderToString } from "@vue/test-utils";
-import Table from "@/components/table/table.vue";
-import type { TableProps } from "@/components/table/types.ts";
+import Table from "@/components/tables/table/table.vue";
+import type { TableProps } from "@/components/tables/table/types.ts";
 import { vueTestUtilsPluginUimed } from "@/unit-test.ts";
 
 const testId = "table-test-id";

@@ -152,6 +152,7 @@ export default defineConfig({
                 { text: "Chips", link: "/guide/components/chips" },
                 { text: "Listagem", link: "/guide/components/data-set" },
                 { text: "Tabela", link: "/guide/components/table" },
+                { text: "Tabela avançada", link: "/guide/components/advanced-table" },
               ],
             },
           ],
@@ -186,6 +187,7 @@ export default defineConfig({
           text: "Componentes",
           collapsed: false,
           items: [
+            { text: "UAdvancedTable", link: "/api/components/advanced-table" },
             { text: "UAlert", link: "/api/components/alert" },
             { text: "UAutocompleteField", link: "/api/components/autocomplete-field" },
             { text: "UButton", link: "/api/components/button" },

@@ -2,7 +2,6 @@ import { effectScope, nextTick, ref } from "vue";
 import type { DataSetColumns } from "@/components/data-sets/data-set/types.ts";
 import {
   getDataSetFittingColumns,
-  getDataSetTotalVisible,
   useDataSetBarCols,
   useDataSetColumnCols,
   useDataSetFilterKeys,
@@ -250,16 +249,6 @@ describe("useDataSetFilterKeys", () => {
   it("should accept a getter", () => {
     const filterKeys = useDataSetFilterKeys<Patient>(() => ["plan"]);
     expect(filterKeys.value).toEqual(["plan"]);
-  });
-});
-
-describe("getDataSetTotalVisible", () => {
-  it.each([2, 3, 4, 5])("should show every page button for %i pages", (pageCount) => {
-    expect(getDataSetTotalVisible(pageCount)).toBe(pageCount);
-  });
-
-  it.each([6, 20])("should let the buttons fit the available width for %i pages", (pageCount) => {
-    expect(getDataSetTotalVisible(pageCount)).toBeUndefined();
   });
 });
 

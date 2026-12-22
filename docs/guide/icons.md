@@ -61,9 +61,10 @@ A lista começa pelos ícones de conteúdo, como `home` e `calendar`, cujos nome
 
 Em seguida vêm os ícones que os próprios componentes exibem, cujos nomes descrevem a função com que os componentes os usam:
 
-- Ações, como `help`, `search`, `showPassword`, `close` e `backToTop`.
+- Ações, como `help`, `search`, `showPassword`, `close`, `backToTop`, `edit` e `delete`.
 - Expansão de menus e grupos, como `dropdown`, `expand` e `collapse`, e navegação entre páginas, com `prev` e `next`.
-- Marcações da caixa de seleção: `checkboxOn` e `checkboxOff`.
+- Marcações da caixa de seleção: `checkboxOn`, `checkboxOff` e `checkboxIndeterminate`.
+- Ordenação das colunas da [tabela avançada](./components/advanced-table): `sortAsc` e `sortDesc`.
 - Marcação dos passos concluídos das [etapas](./components/steps): `complete`.
 - Retorno ao usuário, nas cores das mensagens: `success`, `info`, `warning` e `error`.
 
@@ -133,6 +134,8 @@ Consulte o [botão de ícone](./components/icon-button) e o [Componente base](./
     "hidePassword",
     "close",
     "backToTop",
+    "edit",
+    "delete",
     "clear",
     "dropdown",
     "subgroup",
@@ -142,6 +145,9 @@ Consulte o [botão de ícone](./components/icon-button) e o [Componente base](./
     "next",
     "checkboxOn",
     "checkboxOff",
+    "checkboxIndeterminate",
+    "sortAsc",
+    "sortDesc",
     "complete",
     "success",
     "info",

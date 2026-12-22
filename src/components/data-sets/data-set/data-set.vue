@@ -44,7 +44,7 @@
               v-if="pageCount > 1"
               v-model="page"
               :length="pageCount"
-              :total-visible="getDataSetTotalVisible(pageCount)"
+              :total-visible="getTotalVisiblePages(pageCount)"
             />
           </template>
         </v-data-iterator>
@@ -92,7 +92,6 @@ import Row from "@/components/grid/row/row.vue";
 import SkeletonLoader from "@/components/skeleton-loader/skeleton-loader.vue";
 import type { DataSetProps, DataSetSlots } from "@/components/data-sets/data-set/types.ts";
 import {
-  getDataSetTotalVisible,
   useDataSetBarCols,
   useDataSetColumnCols,
   useDataSetFilterKeys,
@@ -100,6 +99,7 @@ import {
   useDataSetSearchPageReset,
   useDataSetWidth,
 } from "@/composables/data-set/data-set.ts";
+import { getTotalVisiblePages } from "@/composables/pagination/pagination.ts";
 
 const props = withDefaults(defineProps<DataSetProps<T>>(), {
   columns: 3,

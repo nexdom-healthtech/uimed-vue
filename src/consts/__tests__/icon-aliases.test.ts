@@ -16,6 +16,7 @@ import MaskField from "@/components/inputs/mask-field/mask-field.vue";
 import TextField from "@/components/inputs/text-field/text-field.vue";
 import NavigationMenu from "@/components/navigation-menu/navigation-menu.vue";
 import Steps from "@/components/steps/steps.vue";
+import AdvancedTable from "@/components/tables/advanced-table/advanced-table.vue";
 import Tabs from "@/components/tabs/tabs.vue";
 import useToast from "@/composables/dialogs/use-toast.ts";
 import { icons } from "@/consts/icons.ts";
@@ -203,6 +204,42 @@ describe("icon aliases", () => {
 
   it("should draw the pagination of the data set", async () => {
     mountAttached(DataSet, { items: [{ id: 1 }, { id: 2 }], itemsPerPage: 1 });
+
+    await expectDrawnAliases(["prev", "next"]);
+  });
+
+  it("should draw the sorting, the checkboxes and the pagination of the advanced table", async () => {
+    const items = [
+      { id: 1, name: "Ana" },
+      { id: 2, name: "Bruno" },
+    ];
+    mountAttached(AdvancedTable, {
+      headers: [
+        { key: "id", title: "Código" },
+        { key: "name", title: "Nome" },
+      ],
+      items,
+      itemsPerPage: 2,
+      sortBy: [{ key: "id", order: "desc" }],
+      selectable: true,
+      selected: [items[0]],
+    });
+
+    await expectDrawnAliases([
+      "sortAsc",
+      "sortDesc",
+      "checkboxIndeterminate",
+      "checkboxOn",
+      "checkboxOff",
+    ]);
+  });
+
+  it("should draw the pagination of the advanced table", async () => {
+    mountAttached(AdvancedTable, {
+      headers: [{ key: "id", title: "Código" }],
+      items: [{ id: 1 }, { id: 2 }],
+      itemsPerPage: 1,
+    });
 
     await expectDrawnAliases(["prev", "next"]);
   });
