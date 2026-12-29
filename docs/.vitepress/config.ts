@@ -134,6 +134,7 @@ export default defineConfig({
                 },
                 { text: "Campos de código", link: "/guide/components/otp-field" },
                 { text: "Campos de data e hora", link: "/guide/components/date-time-field" },
+                { text: "Campos de opções", link: "/guide/components/radio" },
                 { text: "Campos de texto", link: "/guide/components/text-field" },
                 { text: "Formulários", link: "/guide/components/form" },
               ],
@@ -237,6 +238,7 @@ export default defineConfig({
             { text: "UMaskField", link: "/api/components/mask-field" },
             { text: "UOtpField", link: "/api/components/otp-field" },
             { text: "UPageTransition", link: "/api/components/page-transition" },
+            { text: "URadio", link: "/api/components/radio" },
             {
               text: "Steps",
               collapsed: false,

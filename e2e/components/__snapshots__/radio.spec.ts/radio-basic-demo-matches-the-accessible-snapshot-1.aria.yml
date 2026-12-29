@@ -1,0 +1,8 @@
+- text: Tipo de pessoa
+- radiogroup "Tipo de pessoa":
+    - radio "Física"
+    - text: Física
+    - radio "Jurídica"
+    - text: Jurídica
+- alert
+- paragraph: "v-model: undefined"

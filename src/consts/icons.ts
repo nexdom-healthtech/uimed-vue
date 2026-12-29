@@ -46,6 +46,8 @@ import {
   mdiMinusBox,
   mdiPencil,
   mdiPill,
+  mdiRadioboxBlank,
+  mdiRadioboxMarked,
   mdiStethoscope,
   mdiWallet,
   mdiWalletOutline,
@@ -122,6 +124,9 @@ export const icons = {
   checkboxOn: mdiCheckboxMarked,
   checkboxOff: mdiCheckboxBlankOutline,
   checkboxIndeterminate: mdiMinusBox,
+  // Radio marks, named after the aliases of the underlying components
+  radioOn: mdiRadioboxMarked,
+  radioOff: mdiRadioboxBlank,
   // Sorting of the table columns, named after the aliases of the underlying components. `sortAsc`
   // has the same drawing as `backToTop`
   sortAsc: mdiArrowUp,

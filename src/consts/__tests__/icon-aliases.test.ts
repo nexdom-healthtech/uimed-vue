@@ -13,6 +13,7 @@ import AutocompleteField from "@/components/inputs/autocomplete-field/autocomple
 import Checkbox from "@/components/inputs/checkbox/checkbox.vue";
 import DateTimeField from "@/components/inputs/date-time-field/date-time-field.vue";
 import MaskField from "@/components/inputs/mask-field/mask-field.vue";
+import Radio from "@/components/inputs/radio/radio.vue";
 import TextField from "@/components/inputs/text-field/text-field.vue";
 import NavigationMenu from "@/components/navigation-menu/navigation-menu.vue";
 import Steps from "@/components/steps/steps.vue";
@@ -125,6 +126,19 @@ describe("icon aliases", () => {
     mountAttached(Checkbox, { modelValue });
 
     await expectDrawnAliases([alias]);
+  });
+
+  it("should draw the selected and unselected options of the radio", async () => {
+    mountAttached(Radio, {
+      label: "Tipo de pessoa",
+      items: [
+        { label: "Física", value: "F" },
+        { label: "Jurídica", value: "J" },
+      ],
+      modelValue: "F",
+    });
+
+    await expectDrawnAliases(["radioOn", "radioOff"]);
   });
 
   it("should draw the groups of the navigation menu, collapsed and expanded", async () => {
