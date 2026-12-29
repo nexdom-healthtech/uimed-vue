@@ -64,6 +64,7 @@ Em seguida vêm os ícones que os próprios componentes exibem, cujos nomes desc
 - Ações, como `help`, `search`, `showPassword`, `close`, `backToTop`, `edit` e `delete`.
 - Expansão de menus e grupos, como `dropdown`, `expand` e `collapse`, e navegação entre páginas, com `prev` e `next`.
 - Marcações da caixa de seleção: `checkboxOn`, `checkboxOff` e `checkboxIndeterminate`.
+- Marcações dos [campos de opções](./components/radio): `radioOn` e `radioOff`.
 - Ordenação das colunas da [tabela avançada](./components/advanced-table): `sortAsc` e `sortDesc`.
 - Marcação dos passos concluídos das [etapas](./components/steps): `complete`.
 - Retorno ao usuário, nas cores das mensagens: `success`, `info`, `warning` e `error`.
@@ -146,6 +147,8 @@ Consulte o [botão de ícone](./components/icon-button) e o [Componente base](./
     "checkboxOn",
     "checkboxOff",
     "checkboxIndeterminate",
+    "radioOn",
+    "radioOff",
     "sortAsc",
     "sortDesc",
     "complete",
