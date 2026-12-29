@@ -137,6 +137,7 @@ Consulte o [botão de ícone](./components/icon-button) e o [Componente base](./
     "backToTop",
     "edit",
     "delete",
+    "upload",
     "clear",
     "dropdown",
     "subgroup",

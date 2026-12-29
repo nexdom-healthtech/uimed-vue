@@ -40,6 +40,7 @@ const apis = [
             { text: "Details", link: "./components/details" },
             { text: "DetailsItem", link: "./components/details-item" },
             { text: "Dialog", link: "./components/dialog" },
+            { text: "FileField", link: "./components/file-field" },
             { text: "Form", link: "./components/form" },
             { text: "Grid", link: './components/grid/container' },
             { text: "IconButton", link: "./components/icon-button" },

@@ -133,6 +133,7 @@ export default defineConfig({
                   link: "/guide/components/autocomplete-field",
                 },
                 { text: "Campos de código", link: "/guide/components/otp-field" },
+                { text: "Campos de arquivo", link: "/guide/components/file-field" },
                 { text: "Campos de data e hora", link: "/guide/components/date-time-field" },
                 { text: "Campos de opções", link: "/guide/components/radio" },
                 { text: "Campos de texto", link: "/guide/components/text-field" },
@@ -221,6 +222,7 @@ export default defineConfig({
               ],
             },
             { text: "UDialog", link: "/api/components/dialog" },
+            { text: "UFileField", link: "/api/components/file-field" },
             { text: "UForm", link: "/api/components/form" },
             {
               text: "UGrid",

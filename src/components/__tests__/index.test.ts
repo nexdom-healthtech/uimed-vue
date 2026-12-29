@@ -13,6 +13,7 @@ describe("components", () => {
     expect(components.UIconButton).not.toBeUndefined();
     expect(components.UTextField).not.toBeUndefined();
     expect(components.UDateTimeField).not.toBeUndefined();
+    expect(components.UFileField).not.toBeUndefined();
     expect(components.UMaskField).not.toBeUndefined();
     expect(components.UOtpField).not.toBeUndefined();
     expect(components.URadio).not.toBeUndefined();

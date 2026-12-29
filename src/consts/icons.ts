@@ -49,6 +49,7 @@ import {
   mdiRadioboxBlank,
   mdiRadioboxMarked,
   mdiStethoscope,
+  mdiUpload,
   mdiWallet,
   mdiWalletOutline,
 } from "@mdi/js";
@@ -109,6 +110,7 @@ export const icons = {
   backToTop: mdiArrowUp,
   edit: mdiPencil,
   delete: mdiDelete,
+  upload: mdiUpload,
   // Same drawing as `error`: both are aliases of the underlying components
   clear: mdiCloseCircle,
   // Expansion of menus and groups. `dropdown` and `subgroup` (the month and year selection of the
