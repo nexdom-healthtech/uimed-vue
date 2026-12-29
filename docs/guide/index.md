@@ -27,6 +27,7 @@ Os componentes a seguir possuem exemplos práticos de utilização dentro desta 
 | [Campos com preenchimento automático](./components/autocomplete-field) | Componente para autocomplete/combobox.                   |
 | [Caixas de seleção](./components/checkbox)                             | Componente para caixa de seleção.                        |
 | [Campos de código](./components/otp-field)                             | Componente para códigos de uso único (OTP).              |
+| [Campos de arquivo](./components/file-field)                           | Componente para seleção de arquivos.                     |
 | [Campos de data e hora](./components/date-time-field)                  | Componente para campo de data e/ou hora.                 |
 | [Campos de opções](./components/radio)                                 | Componente para escolher uma única opção.                |
 | [Campos de texto](./components/text-field)                             | Componente para campo de texto.                          |

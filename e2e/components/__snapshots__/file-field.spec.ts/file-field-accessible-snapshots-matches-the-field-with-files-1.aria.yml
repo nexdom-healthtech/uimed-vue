@@ -1,0 +1,5 @@
+- button "Anexos"
+- text: /laudo\.pdf \(1\.5 kB\) foto\.png \(\d+ B\)/
+- button "Limpar Anexos"
+- text: Anexos
+- alert: 2 arquivo(s) (2.0 kB no total)

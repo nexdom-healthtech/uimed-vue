@@ -7,6 +7,7 @@ export { default as UAutocompleteField } from "@/components/inputs/autocomplete-
 export { default as UTextField } from "@/components/inputs/text-field/text-field.vue";
 export { default as UCheckbox } from "@/components/inputs/checkbox/checkbox.vue";
 export { default as UDateTimeField } from "@/components/inputs/date-time-field/date-time-field.vue";
+export { default as UFileField } from "@/components/inputs/file-field/file-field.vue";
 export { default as UMaskField } from "@/components/inputs/mask-field/mask-field.vue";
 export { default as UOtpField } from "@/components/inputs/otp-field/otp-field.vue";
 export { default as URadio } from "@/components/inputs/radio/radio.vue";

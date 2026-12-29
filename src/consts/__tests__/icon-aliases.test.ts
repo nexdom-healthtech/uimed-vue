@@ -12,6 +12,7 @@ import Toast from "@/components/dialogs/toast.vue";
 import AutocompleteField from "@/components/inputs/autocomplete-field/autocomplete-field.vue";
 import Checkbox from "@/components/inputs/checkbox/checkbox.vue";
 import DateTimeField from "@/components/inputs/date-time-field/date-time-field.vue";
+import FileField from "@/components/inputs/file-field/file-field.vue";
 import MaskField from "@/components/inputs/mask-field/mask-field.vue";
 import Radio from "@/components/inputs/radio/radio.vue";
 import TextField from "@/components/inputs/text-field/text-field.vue";
@@ -83,6 +84,13 @@ describe("icon aliases", () => {
     mountAttached(TextField, { type: "search", modelValue: "Maria" });
 
     await expectDrawnAliases(["clear"]);
+  });
+
+  it("should draw the clear button and the upload icon of the file field", async () => {
+    mountAttached(FileField, { modelValue: new File(["a"], "laudo.pdf") });
+
+    await expectDrawnAliases(["clear", "upload"]);
+    expect(document.querySelectorAll(".v-icon")).toHaveLength(2);
   });
 
   it("should draw the clear button of the mask field", async () => {
