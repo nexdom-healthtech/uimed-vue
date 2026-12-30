@@ -28,6 +28,8 @@ npm i @nexdom/uimed-vue
 
 Its peer dependencies (`@mdi/js`, `@nexdom/shared`, `resize-observer-polyfill`, `sass-embedded`, `vite-plus`, `vue`, `vue-component-type-helpers`, `vue-router`, `vuetify`) must be installed in the app too, in the versions declared in the library's `package.json`.
 
+`mermaid` is an optional peer dependency: install it (`vp add mermaid`) only in the apps that use `UDiagram`.
+
 ## Setup
 
 Add the Vite plugin, which compiles the components' styles with the library's font and settings. It's required: without it, the components lose the Unimed Sans font and the library's styles.
@@ -88,6 +90,7 @@ createApp(App).use(createUimed()).mount("#app");
 - A navigation menu item stays highlighted on the pages below its route's path (e.g. a form opened in a dialog at `/people/new` highlights the item of `/people`, but `/people-archive` doesn't), so give those pages paths below the item's. The root (`/`) only highlights on its own page, and when several items contain the page, only the one with the longest path is highlighted.
 - Show a message that must stay on the screen until the user resolves it (e.g. why some items can't be saved) with `UAlert` under the content it refers to, rendered with `v-if` while the condition exists. Use `useToast` only for temporary feedback on the result of an action, since toasts disappear on their own.
 - Icons are passed by name (e.g. `icon="cog"`), from the list in [`references/guide/icons.md`](references/guide/icons.md).
+- Show how records relate in a hierarchy with `UDiagram`, which needs the `mermaid` package installed. Its `label` is only read by screen readers: describe what the diagram shows, not only its kind.
 - The components' internal texts, such as their messages and the names read by screen readers, are in Portuguese (pt-BR).
 
 ## Entry points

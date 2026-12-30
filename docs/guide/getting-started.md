@@ -33,6 +33,8 @@ $ yarn add @nexdom/uimed-vue
 
 :::
 
+Para usar os [diagramas](./components/diagram), instale também o pacote `mermaid`. Os demais componentes não precisam dele.
+
 ## Configuração
 
 Adicione o plugin ao arquivo de configurações do Vite. Ele compila os estilos dos componentes com a fonte e os ajustes visuais da biblioteca. Sem ele, os componentes perdem a fonte Unimed Sans:

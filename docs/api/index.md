@@ -39,6 +39,7 @@ const apis = [
             { text: "DateTimeField", link: "./components/date-time-field" },
             { text: "Details", link: "./components/details" },
             { text: "DetailsItem", link: "./components/details-item" },
+            { text: "Diagram", link: "./components/diagram" },
             { text: "Dialog", link: "./components/dialog" },
             { text: "FileField", link: "./components/file-field" },
             { text: "Form", link: "./components/form" },

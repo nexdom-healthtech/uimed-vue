@@ -22,6 +22,19 @@ module.exports = {
       },
     },
     {
+      name: "no-non-package-json",
+      comment:
+        "This module depends on an npm package that isn't in package.json, so the apps may not have " +
+        "it. Peer dependencies are left out because dependency-cruiser also counts a package of " +
+        "'peerDependenciesMeta' (an optional peer) as one missing from package.json.",
+      severity: "error",
+      from: {},
+      to: {
+        dependencyTypes: ["npm-no-pkg", "npm-unknown"],
+        dependencyTypesNot: ["npm-peer"],
+      },
+    },
+    {
       name: "no-orphans",
       comment:
         "This is an orphan module - it's likely not used (anymore?). Either use it or " +
