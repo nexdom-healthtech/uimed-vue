@@ -38,6 +38,7 @@ Os componentes a seguir possuem exemplos práticos de utilização dentro desta 
 | [Alertas](./components/alert)                                          | Componente para mensagens que ficam na tela.             |
 | [Agrupador de Conteúdo](./components/section)                          | Componente para agrupar conteúdo.                        |
 | [Conteúdo Expansível](./components/details)                            | Componente para expandir e recolher conteúdo.            |
+| [Diagramas](./components/diagram)                                      | Componente para exibir a hierarquia entre registros.     |
 | [Dicas](./components/tip)                                              | Componente para exibir dicas junto a um elemento.        |
 | [Etapas](./components/steps)                                           | Componente para guiar o usuário por um fluxo em etapas.  |
 | [Formulários](./components/form)                                       | Componente de formulário.                                |

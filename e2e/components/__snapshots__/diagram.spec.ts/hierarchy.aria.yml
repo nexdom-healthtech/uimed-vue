@@ -1,0 +1,6 @@
+- list "Localização de Florianópolis":
+    - listitem: Brasil, País
+    - listitem: "Região Sul, Região. Superior: Brasil"
+    - listitem: "Santa Catarina, Estado. Superior: Região Sul"
+    - listitem: "Paraná, Estado. Superior: Região Sul"
+    - listitem: "Florianópolis, Capital. Superior: Santa Catarina. Item selecionado"

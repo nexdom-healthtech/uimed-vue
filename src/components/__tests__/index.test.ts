@@ -14,6 +14,7 @@ describe("components", () => {
     expect(components.UTextField).not.toBeUndefined();
     expect(components.UDateTimeField).not.toBeUndefined();
     expect(components.UFileField).not.toBeUndefined();
+    expect(components.UDiagram).not.toBeUndefined();
     expect(components.UMaskField).not.toBeUndefined();
     expect(components.UOtpField).not.toBeUndefined();
     expect(components.URadio).not.toBeUndefined();
