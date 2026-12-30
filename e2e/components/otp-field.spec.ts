@@ -45,6 +45,12 @@ test.describe("otp-field", () => {
     }) => {
       await getBox(page, "otp-field-demo-basic", 0).click();
       await page.keyboard.type("123");
+      // The field reads the caret from the browser's `selectionchange` event, which Chromium fires a
+      // few milliseconds after the typing: an arrow pressed before it moves from the previous box
+      await expect(getActiveBox(page, "otp-field-demo-basic")).toHaveAttribute(
+        "data-otp-index",
+        "3",
+      );
 
       await page.keyboard.press("ArrowLeft");
       await expect(getActiveBox(page, "otp-field-demo-basic")).toHaveAttribute(
