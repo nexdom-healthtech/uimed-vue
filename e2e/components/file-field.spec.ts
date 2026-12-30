@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { expectNoA11yViolations, gotoPage, selectOption } from "@e2e/utils.ts";
+import { expectNoA11yViolations, gotoPage, selectOption, waitForAnimations } from "@e2e/utils.ts";
 
 const pdf = { name: "laudo.pdf", mimeType: "application/pdf", buffer: Buffer.alloc(1500) };
 const png = { name: "foto.png", mimeType: "image/png", buffer: Buffer.alloc(500) };
@@ -26,7 +26,7 @@ test.describe("file-field", () => {
       });
     }
 
-    test("opens the file picker on click, also on the upload icon", async ({ page }) => {
+    test("opens the file picker on click, also on the files icon", async ({ page }) => {
       const field = page.getByTestId("file-field-demo-basic");
       for (const target of [".v-field__field", ".v-field__append-inner .v-icon"]) {
         const fileChooser = page.waitForEvent("filechooser");
@@ -216,6 +216,14 @@ async function selectFiles(page: Page) {
   await getInput(refused).setInputFiles([png, txt]);
   await getInput(refused).blur();
   await expect(refused.locator(".v-messages")).toHaveText(`${typeError}: notas.txt`);
+
+  // The error and the counters slide in, and count as visible while still transparent. Their
+  // transitions may not have started yet when the animations are read, so check their position first
+  await expect(refused.locator(".v-messages__message")).toHaveCSS("transform", "none");
+  for (const testId of ["file-field-demo-multiple", "file-field-demo-accept"]) {
+    await expect(page.getByTestId(testId).locator(".v-counter")).toHaveCSS("transform", "none");
+  }
+  await waitForAnimations(page);
 }
 
 function getInput(field: Locator) {

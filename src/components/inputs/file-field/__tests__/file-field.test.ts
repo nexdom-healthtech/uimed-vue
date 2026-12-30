@@ -161,12 +161,12 @@ describe("FileField", () => {
       expect(wrapper.findComponent(VFileInput).props("variant")).toBe(vuetifyVariant);
     });
 
-    it("should only draw the upload icon, inside the field and hidden from screen readers", () => {
+    it("should only draw the files icon, inside the field and hidden from screen readers", () => {
       const wrapper = mountFileField({ readonly: true });
       const drawn = wrapper.findAll(".v-icon");
 
       expect(drawn).toHaveLength(1);
-      expect(wrapper.find(".v-field__append-inner path").attributes("d")).toBe(icons.upload);
+      expect(wrapper.find(".v-field__append-inner path").attributes("d")).toBe(icons.files);
       expect(drawn[0].attributes("aria-hidden")).toBe("true");
       expect(wrapper.find(".v-input__prepend").exists()).toBe(false);
     });

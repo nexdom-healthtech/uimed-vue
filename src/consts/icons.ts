@@ -44,6 +44,7 @@ import {
   mdiMenu,
   mdiMenuDown,
   mdiMinusBox,
+  mdiPaperclip,
   mdiPencil,
   mdiPill,
   mdiRadioboxBlank,
@@ -111,6 +112,7 @@ export const icons = {
   edit: mdiPencil,
   delete: mdiDelete,
   upload: mdiUpload,
+  files: mdiPaperclip,
   // Same drawing as `error`: both are aliases of the underlying components
   clear: mdiCloseCircle,
   // Expansion of menus and groups. `dropdown` and `subgroup` (the month and year selection of the
