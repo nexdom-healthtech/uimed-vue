@@ -37,7 +37,7 @@
       />
     </template>
     <template #append-inner>
-      <v-icon :icon="icons.upload" :disabled="props.disabled" />
+      <v-icon :icon="icons.files" :disabled="props.disabled" />
       <span v-if="description" :id="descriptionId" hidden>{{ description }}</span>
     </template>
   </v-file-input>

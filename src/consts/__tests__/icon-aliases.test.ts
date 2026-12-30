@@ -86,10 +86,10 @@ describe("icon aliases", () => {
     await expectDrawnAliases(["clear"]);
   });
 
-  it("should draw the clear button and the upload icon of the file field", async () => {
+  it("should draw the clear button and the files icon of the file field", async () => {
     mountAttached(FileField, { modelValue: new File(["a"], "laudo.pdf") });
 
-    await expectDrawnAliases(["clear", "upload"]);
+    await expectDrawnAliases(["clear", "files"]);
     expect(document.querySelectorAll(".v-icon")).toHaveLength(2);
   });
 

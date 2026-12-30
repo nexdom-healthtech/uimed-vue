@@ -61,7 +61,7 @@ A lista começa pelos ícones de conteúdo, como `home` e `calendar`, cujos nome
 
 Em seguida vêm os ícones que os próprios componentes exibem, cujos nomes descrevem a função com que os componentes os usam:
 
-- Ações, como `help`, `search`, `showPassword`, `close`, `backToTop`, `edit` e `delete`.
+- Ações, como `help`, `search`, `showPassword`, `close`, `backToTop`, `edit`, `delete` e `files`.
 - Expansão de menus e grupos, como `dropdown`, `expand` e `collapse`, e navegação entre páginas, com `prev` e `next`.
 - Marcações da caixa de seleção: `checkboxOn`, `checkboxOff` e `checkboxIndeterminate`.
 - Marcações dos [campos de opções](./components/radio): `radioOn` e `radioOff`.
@@ -138,6 +138,7 @@ Consulte o [botão de ícone](./components/icon-button) e o [Componente base](./
     "edit",
     "delete",
     "upload",
+    "files",
     "clear",
     "dropdown",
     "subgroup",
